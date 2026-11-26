@@ -19,13 +19,11 @@ export default function FixedResearch() {
   const [unit,setUnit]=useState('meses');
   const [longTerm,setLongTerm]=useState(false);
   const [liquidOnly,setLiquidOnly]=useState(false);
-  const [product,setProduct]=useState('cdb_cdi');
   const [rates,setRates]=useState({});
   const [manual,setManual]=useState({});
   const [busy,setBusy]=useState(false);
   const [result,setResult]=useState(null);
   const [error,setError]=useState(null);
-  const scenario=FIXED_SCENARIOS[product];
   async function run(event) {
     event.preventDefault();
     setError(null);
@@ -33,7 +31,7 @@ export default function FixedResearch() {
     setResult(null);
     try {
       const response=await fetch('/api/fixed-income/compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-        principal:parseMoney(amount),days:Math.round(Number(length)*factors[unit]),product,longTerm,liquidOnly,
+        principal:parseMoney(amount),days:Math.round(Number(length)*factors[unit]),longTerm,liquidOnly,
         scenarios:Object.fromEntries(Object.entries(rates).filter(([,value])=>value!=='').map(([key,value])=>[key,Number(value)])),
         manualReferences:Object.fromEntries(Object.entries(manual).filter(([,value])=>value!=='').map(([key,value])=>[key,Number(value)])),
       })});
@@ -59,9 +57,6 @@ export default function FixedResearch() {
           <label>Prazo<input type="number" required min="1" step="1" value={length} onChange={e=>setLength(e.target.value)}/></label>
           <label>Unidade<select value={unit} onChange={e=>setUnit(e.target.value)}>{Object.keys(factors).map(value=><option key={value}>{value}</option>)}</select></label>
         </>}
-        <label>Produto<select value={product} onChange={e=>setProduct(e.target.value)}>{Object.entries(FIXED_PRODUCTS).map(([key,row])=><option key={key} value={key}>{row.label}</option>)}</select></label>
-        {scenario.rate!==null&&<label>{kinds(product)}<input type="number" min="0" max={FIXED_PRODUCTS[product].index==='cdi'?300:60} step=".01" placeholder={scenario.rate} value={rates[product]??''}
-          onChange={e=>setRates({...rates,[product]:e.target.value})}/></label>}
       </div>
       <div className="research-strip">
         <label className="inline-option"><input type="checkbox" checked={longTerm} onChange={e=>setLongTerm(e.target.checked)}/> Projetar por 20 anos</label>
@@ -75,7 +70,7 @@ export default function FixedResearch() {
       </details>
     </form>
     {error&&<p className="fixed-error" role="alert">{error}</p>}
-    {!result&&!busy&&<div className="fixed-empty"><strong>Compare suas possibilidades</strong><p>Preencha os dados acima e clique em Simular para ver o lucro estimado de cada investimento.</p><small>CDI é uma taxa de referência; CDB, LCI e LCA são investimentos que podem render um percentual dela.</small></div>}
+    {!result&&!busy&&<div className="fixed-empty"><strong>Compare suas possibilidades</strong><p>Preencha os dados acima e clique em Encontrar maior lucro para ver o lucro estimado de cada investimento.</p><small>CDI é uma taxa de referência; CDB, LCI e LCA são investimentos que podem render um percentual dela.</small></div>}
     {result&&<div aria-live="polite">
       <div className="fixed-section-heading fixed-results-heading"><div><span className="fixed-eyebrow">RESULTADO DA SIMULAÇÃO</span><h3>Investimento com maior lucro líquido</h3><p>Com base no valor, prazo e hipóteses informados.</p></div><span className="fixed-step">02</span></div>
       {winner ? <>

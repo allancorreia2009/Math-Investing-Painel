@@ -1,9 +1,9 @@
 /* Shared visual treatment for Math Investing. */
 :root {
-  --bg:#111312; --sidebar:#151816; --card:#191c19; --card-2:#1e221e;
-  --border:#373c34; --border-soft:#30362e; --grid-line:#333931;
+  --bg:#0d1613; --sidebar:#111b16; --card:#14221c; --card-2:#192c22;
+  --border:#385043; --border-soft:#2a3e33; --grid-line:#304438;
   --text:#f2f0e8; --muted:#b0b7aa; --muted-2:#a0a89b;
-  --accent:#c4d0b7; --accent-strong:#dce7d2;
+  --accent:#84dfb2; --accent-strong:#a5efc2;
   --mi-body:var(--text); --mi-secondary:var(--muted); --mi-line:var(--border);
 }
 body { background:var(--bg); color:var(--text); }
@@ -97,3 +97,9 @@ body { background:var(--bg); color:var(--text); }
   .content-area .overview-quotes {grid-template-columns:minmax(0,1fr);gap:8px}
   .overview-columns,.overview-column {gap:12px}
 }
+
+/* Verde suave compartilhado pelas ?reas principais. */
+.content-area .mi-radar-v5 .mi-clean-card,.content-area .mi-method-notice,.content-area .mi-cvm-assistant { background:#14221c !important; border-color:#2a3e33 !important; }
+.content-area .mi-clean-metric { background:#192c22; border-color:#304438; }
+.content-area .research.fixed-research { background:#0d1613; border-color:#263a31; }
+.content-area .research .fixed-submit { background:#9ee8bd; color:#092016; border-color:#9ee8bd; }
