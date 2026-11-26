@@ -1,0 +1,20 @@
+# Render Blueprint: Docker serves React and /api from the SAME HTTPS domain.
+services:
+  - type: web
+    name: math-investing
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: BRAPI_API_KEY
+        sync: false
+      - key: AWESOME_API_KEY
+        sync: false
+      - key: FRED_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: MONITOR_ENABLED
+        value: 'false'

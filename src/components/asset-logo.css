@@ -1,0 +1,7 @@
+/* Imagens oficiais de empresas — respeita a interface preto/branco. */
+.asset-logo.asset-logo-identity {flex:0 0 auto;overflow:hidden;border:1px solid #434343;border-radius:8px;background:#272727;color:#eaeaea;display:inline-grid;place-items:center;vertical-align:middle;font-weight:700;line-height:1}
+.asset-logo.asset-logo-identity.asset-logo-with-image{background:#fff;border-color:#d8d8d8}
+.asset-logo-identity img{display:block;width:100%;height:100%;object-fit:contain;padding:3px;border:0;border-radius:6px}
+.asset-logo-identity>span{letter-spacing:.015em;user-select:none}
+.asset-logo-identity.asset-logo-large{width:44px;height:44px;font-size:13px}
+@media(max-width:480px){.asset-logo-identity.asset-logo-large{width:38px;height:38px}}

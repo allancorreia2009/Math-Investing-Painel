@@ -1,0 +1,17 @@
+/* PWA iOS: notch, Dynamic Island, home bar, toque e rolagem. */
+html { -webkit-text-size-adjust: 100%; }
+body { -webkit-tap-highlight-color: transparent; }
+button, select, input, textarea { font-size: max(16px, 1em); }
+button, a, input, select { touch-action: manipulation; }
+@supports (padding-top: env(safe-area-inset-top)) {
+  @media (max-width: 800px) {
+    .topbar { height: calc(62px + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+    .sidebar { padding-top: calc(21px + env(safe-area-inset-top)); padding-bottom: calc(17px + env(safe-area-inset-bottom)); }
+    .content-area { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+    .sidebar-overlay { inset: 0; }
+  }
+}
+@media (display-mode: standalone) {
+  html,body,#root { min-height: 100%; }
+  .app-shell { min-height: 100dvh; }
+}

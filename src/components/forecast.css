@@ -1,0 +1,172 @@
+/* Math Investing · Previsões · preto, branco e cinza, sem ornamentação artificial */
+.mi-forecast-page{min-width:0;display:flex;flex-direction:column;gap:18px;color:#f1f1f1}
+.mi-forecast-page *, .mi-forecast-page *::before,.mi-forecast-page *::after{box-sizing:border-box}
+.mi-forecast-title{display:flex;gap:18px;justify-content:space-between;align-items:center;margin:0 0 4px;flex-wrap:wrap}
+.mi-forecast-eyebrow{color:#aaa;font-size:10px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+.mi-forecast-title h1{font-size:clamp(26px,3vw,37px);letter-spacing:-.035em;font-weight:670;margin:8px 0 9px;line-height:1.18}
+.mi-forecast-title p,.mi-forecast-form-top p{color:#aaa;line-height:1.5;font-size:13px;margin:0}
+.mi-forecast-pill{border:1px solid #555;border-radius:5px;font-size:11px;letter-spacing:.02em;display:flex;gap:8px;align-items:center;padding:9px 11px;color:#ddd}
+.mi-forecast-form,.mi-forecast-output,.mi-forecast-pane{min-width:0;border:1px solid #353535;border-radius:7px;background:#161616;padding:24px}
+.mi-forecast-form-top,.mi-forecast-output-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.mi-forecast-form h2,.mi-forecast-output h2,.mi-forecast-pane h2{margin:0 0 7px;color:#f3f3f3;font-size:19px;font-weight:650;letter-spacing:-.025em}
+.mi-forecast-help{display:inline-flex;align-items:center;gap:7px;color:#aaa;font-size:11px}
+.mi-forecast-question-label{font-size:12px;color:#bdbdbd;display:block;font-weight:620;margin-bottom:8px}
+.mi-forecast-question-row{display:flex;align-items:center;gap:12px;border:1px solid #555;border-radius:5px;background:#0d0d0d;padding:0 14px;min-height:52px;color:#aaa}
+.mi-forecast-question-row:focus-within{border-color:#ccc}
+.mi-forecast-question-row input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:#f3f3f3;font-size:14px;height:48px}
+.mi-forecast-question-row input::placeholder{color:#818181}
+.mi-forecast-controls{display:grid;grid-template-columns:minmax(170px,1.3fr) minmax(175px,1fr) auto;gap:12px;align-items:end;margin-top:17px}
+.mi-forecast-controls label,.mi-forecast-hypothesis{font-size:12px;color:#c8c8c8;display:flex;flex-direction:column;gap:8px;font-weight:600;min-width:0}
+.mi-forecast-controls input,.mi-forecast-controls select,.mi-forecast-hypothesis input{min-width:0;width:100%;height:44px;background:#111;border:1px solid #444;border-radius:5px;color:#f4f4f4;padding:0 11px;font:inherit;font-size:13px}
+.mi-forecast-controls input::-webkit-calendar-picker-indicator{filter:invert(1)}
+.mi-forecast-run{height:44px;border:1px solid #eee;border-radius:5px;background:#eee;color:#101010;display:flex;align-items:center;justify-content:center;gap:9px;padding:0 16px;font-size:12px;font-weight:750;white-space:nowrap}
+.mi-forecast-run:hover{background:#fff}
+.mi-forecast-quick-dates{margin-top:14px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:#aaa}
+.mi-forecast-quick-dates::before{content:'Atalhos:';font-size:11px;margin-right:3px}
+.mi-forecast-quick-dates button,.mi-forecast-chips button{border:1px solid #494949;background:#222;border-radius:5px;padding:8px 12px;color:#ddd;font-size:12px}
+.mi-forecast-quick-dates button:hover,.mi-forecast-chips button:hover{background:#333;border-color:#888}
+.mi-forecast-output-head{margin-bottom:19px}
+.mi-forecast-output-head h2{font-size:22px;margin:6px 0}
+.mi-forecast-output-head p{margin:0;color:#aaa;font-size:12px}
+.mi-forecast-icon-button{border:1px solid #444;background:#202020;color:#ddd;display:flex;gap:8px;align-items:center;padding:9px 12px;border-radius:4px;font-size:12px}
+.mi-forecast-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mi-forecast-kpis>div{min-width:0;display:flex;flex-direction:column;gap:8px;padding:16px 14px;background:#1f1f1f;border:1px solid #373737;border-radius:5px}
+.mi-forecast-kpis span{color:#b5b5b5;font-size:11px;line-height:1.4}
+.mi-forecast-kpis strong{font-size:clamp(15px,1.5vw,22px);white-space:normal;overflow-wrap:anywhere;letter-spacing:-.025em}
+.mi-forecast-kpis small{font-size:11px;color:#aaa}
+.mi-forecast-kpis .mi-forecast-kpi-main{background:#282828;border-color:#777}
+.mi-forecast-kpi-main strong{color:#fff}
+.mi-forecast-chart-wrap{border:1px solid #333;border-radius:5px;margin-top:16px;padding:17px 13px 12px;background:#101010;min-width:0}
+.mi-forecast-chart-key{display:flex;align-items:center;gap:18px;flex-wrap:wrap;color:#aaa;font-size:11px;margin:0 0 12px 5px}
+.mi-forecast-chart-key span{display:flex;align-items:center;gap:7px}
+.mi-forecast-chart-key i{width:24px;height:0;display:block;border-top:2px solid #f2f2f2}
+.mi-forecast-chart-key .mi-line-center{border-top:2px dashed #aaa}
+.mi-forecast-chart-key .mi-line-band{border-top:6px solid #555}
+.mi-forecast-chart{width:100%;height:330px;min-width:0}
+.mi-forecast-tooltip{padding:12px 14px;border:1px solid #777;background:#111;color:#eee;border-radius:5px;font-size:12px;display:flex;flex-direction:column;gap:5px;box-shadow:0 8px 20px #0008}
+.mi-forecast-axis-note{color:#888;font-size:11px;line-height:1.5;margin:9px 4px 0}
+.mi-forecast-meta{display:flex;gap:13px;flex-wrap:wrap;align-items:center;margin-top:14px;color:#aaa;font-size:11px;line-height:1.5}
+.mi-forecast-meta span,.mi-forecast-meta a{display:flex;align-items:center;gap:6px}
+.mi-forecast-meta a{color:#f5f5f5;text-decoration:underline;text-underline-offset:3px}
+.mi-forecast-two-col{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;min-width:0}
+.mi-forecast-pane h2{display:flex;align-items:center;gap:9px}
+.mi-forecast-pane>p{font-size:12px;line-height:1.6;color:#aaa;margin:7px 0 16px}
+.mi-forecast-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.mi-forecast-chips button{text-align:left;font-size:11px}
+.mi-forecast-answer{background:#222;border:1px solid #555;border-radius:5px;padding:16px;margin:12px 0 15px;display:flex;flex-direction:column;gap:7px}
+.mi-forecast-answer>span{font-size:10px;color:#aaa;letter-spacing:.08em;text-transform:uppercase}
+.mi-forecast-answer>strong{font-size:13px;color:#f1f1f1;overflow-wrap:anywhere}
+.mi-forecast-answer p{font-size:13px;line-height:1.75;color:#c7c7c7;margin:4px 0}
+.mi-forecast-answer small{color:#aeb2b5;line-height:1.6}
+.mi-forecast-hypothesis{margin-top:15px}
+.mi-forecast-hypothesis-note{font-size:11px;color:#c7c7c7;line-height:1.55;margin:9px 0 0}
+.mi-forecast-method-summary{display:flex;flex-direction:column;gap:0;border:1px solid #353535;border-radius:5px;overflow:hidden}
+.mi-forecast-method-summary>div{padding:11px 12px;border-bottom:1px solid #353535;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.mi-forecast-method-summary>div:last-child{border-bottom:0}
+.mi-forecast-method-summary span{color:#999;font-size:11px;flex-shrink:0}
+.mi-forecast-method-summary strong{font-size:11px;color:#e2e2e2;line-height:1.5;text-align:right;max-width:65%}
+.mi-forecast-warnings{border-top:1px solid #343434;margin-top:17px;padding-top:12px}
+.mi-forecast-warnings summary,.mi-forecast-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#e1e1e1;font-size:12px;font-weight:600;min-height:28px}
+.mi-forecast-warnings summary::-webkit-details-marker,.mi-forecast-faq summary::-webkit-details-marker{display:none}
+.mi-forecast-warnings[open] summary svg,.mi-forecast-faq details[open] summary svg{transform:rotate(180deg)}
+.mi-forecast-warnings ul{margin:11px 0 0;padding-left:17px;color:#aaa;font-size:12px;line-height:1.75}
+.mi-forecast-faq>details{padding:13px 0;border-top:1px solid #343434}
+.mi-forecast-faq>details:first-of-type{margin-top:12px}
+.mi-forecast-faq>details p{font-size:12px;line-height:1.8;color:#b2b2b2;margin:8px 0 0}
+.mi-forecast-disclaimer{display:flex;gap:9px;align-items:flex-start;font-size:11px;color:#aaa;line-height:1.6;padding:11px 0 5px}
+.mi-forecast-disclaimer svg{flex-shrink:0;margin-top:1px}
+.mi-forecast-status{border:1px solid #484848;border-radius:5px;background:#202020;display:flex;gap:12px;align-items:flex-start;padding:19px;color:#bbb;line-height:1.5;font-size:13px}
+.mi-forecast-status>svg{flex-shrink:0}.mi-forecast-status strong{display:block;color:#eee;margin-bottom:4px}.mi-forecast-status p{margin:0 0 7px}.mi-forecast-status small{color:#999}
+.mi-forecast-error{border-color:#777}
+@media(max-width:1100px){.mi-forecast-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.mi-forecast-two-col{grid-template-columns:1fr}}
+@media(max-width:700px){.mi-forecast-form,.mi-forecast-output,.mi-forecast-pane{padding:17px}.mi-forecast-controls{grid-template-columns:1fr 1fr}.mi-forecast-run{grid-column:1/-1}.mi-forecast-chart{height:270px}.mi-forecast-title p{font-size:12px}}
+@media(max-width:480px){.mi-forecast-controls,.mi-forecast-kpis{grid-template-columns:minmax(0,1fr)}.mi-forecast-form,.mi-forecast-output,.mi-forecast-pane{padding:14px}.mi-forecast-question-row{padding:0 10px}.mi-forecast-question-row input{font-size:16px}.mi-forecast-chart{height:235px}.mi-forecast-chart-key{gap:10px}.mi-forecast-method-summary>div{display:block}.mi-forecast-method-summary strong{display:block;text-align:left;max-width:100%;margin-top:4px}}
+
+/* Seleção rápida com logos reais (brapi), sem perder leitura no celular. */
+.mi-forecast-stock-shortcuts{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:15px 0 3px}
+.mi-forecast-stock-shortcuts button{display:inline-flex;align-items:center;gap:8px;padding:7px 11px 7px 7px;color:#ddd;font-size:12px;font-weight:650;background:#202020;border:1px solid #393939;border-radius:6px;transition:border-color .15s,background .15s}
+.mi-forecast-stock-shortcuts button:hover{background:#282828;border-color:#777}
+.mi-forecast-stock-shortcuts button.mi-forecast-stock-selected{border-color:#f0f0f0;background:#292929;color:#fff}
+.mi-forecast-stock-shortcuts .asset-logo{width:26px;height:26px;font-size:10px;border-radius:6px}
+.mi-forecast-asset-heading{display:flex;align-items:center;gap:12px;min-width:0}
+.mi-forecast-asset-heading>div{min-width:0}
+@media(max-width:480px){.mi-forecast-stock-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.mi-forecast-stock-shortcuts button{min-width:0;padding:6px;justify-content:flex-start;gap:6px;font-size:11px}}
+
+/* v4.8 — repertório de assuntos e respostas sustentadas por fontes */
+.mi-forecast-library{min-width:0;background:#151515;border:1px solid #353535;border-radius:8px;padding:22px}
+.mi-forecast-library-head{display:flex;justify-content:space-between;align-items:start;gap:14px;flex-wrap:wrap;margin-bottom:19px}
+.mi-forecast-library-head h2{font-size:22px;font-weight:660;letter-spacing:-.02em;margin:5px 0}
+.mi-forecast-library-head p{font-size:12px;line-height:1.55;color:#aaa;max-width:700px;margin:0}
+.mi-forecast-count{padding:7px 10px;border-radius:5px;border:1px solid #444;color:#bbb;font-size:11px;white-space:nowrap}
+.mi-forecast-topic-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 16px}
+.mi-forecast-topic-tabs button{min-height:37px;background:#1d1d1d;color:#b7b7b7;border:1px solid #3c3c3c;padding:8px 11px;border-radius:5px;font-size:12px;font-weight:600;transition:background .12s,border-color .12s}
+.mi-forecast-topic-tabs button:hover{background:#292929;border-color:#777;color:#fff}
+.mi-forecast-topic-tabs button.mi-forecast-topic-active{background:#f0f0f0;color:#111;border-color:#f0f0f0}
+.mi-forecast-library-body{border-top:1px solid #303030;padding-top:16px}
+.mi-forecast-library-description{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:13px}
+.mi-forecast-library-description strong{font-size:14px;color:#eee}
+.mi-forecast-library-description span{font-size:12px;color:#999}
+.mi-forecast-question-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mi-forecast-question-grid button{min-width:0;padding:12px 14px;text-align:left;min-height:53px;color:#ddd;background:#1c1c1c;border:1px solid #333;border-radius:6px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:12px;line-height:1.45;transition:border-color .12s,background .12s}
+.mi-forecast-question-grid button:hover{background:#252525;border-color:#808080}
+.mi-forecast-question-grid button svg{flex:0 0 auto;color:#b2b2b2}
+.mi-forecast-answer-hint{border-bottom:1px solid #363636;margin-bottom:13px;padding-bottom:12px;color:#9f9f9f;font-size:12px;line-height:1.55}
+.mi-forecast-answer h3{font-size:17px;letter-spacing:-.02em;color:#fff;margin:11px 0 0}
+.mi-forecast-answer h4{font-size:12px;margin:12px 0 6px;font-weight:700;color:#ededed}
+.mi-forecast-answer-limit{margin-top:10px;border-top:1px solid #424242;padding-top:11px}
+.mi-forecast-answer-limit>strong{font-size:12px;color:#ddd}
+.mi-forecast-answer-limit p{margin:5px 0}
+.mi-forecast-evidence{margin:11px 0;background:#171717;border:1px solid #3e3e3e;padding:12px;border-radius:6px}
+.mi-forecast-evidence-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #343434}
+.mi-forecast-evidence-row>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mi-forecast-evidence-row>div span{font-size:11px;color:#aaa}
+.mi-forecast-evidence-row>div strong{font-size:13px;color:#f6f6f6;overflow-wrap:anywhere}
+.mi-forecast-evidence-row small{max-width:46%;text-align:right;line-height:1.55;color:#a9a9a9;font-size:11px}
+.mi-forecast-evidence-row small a{color:#eee;display:block;text-decoration:underline;text-underline-offset:3px}
+.mi-forecast-news-context{border-top:1px solid #444;margin-top:12px;padding-top:9px}
+.mi-forecast-news-context>div{padding:9px 0;border-bottom:1px solid #333;display:flex;flex-direction:column;gap:5px}
+.mi-forecast-news-context a{color:#f4f4f4;font-size:12px;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.mi-forecast-news-context small{font-size:11px;color:#999}
+@media(max-width:900px){.mi-forecast-library{padding:18px}}
+@media(max-width:650px){.mi-forecast-question-grid{grid-template-columns:minmax(0,1fr)}.mi-forecast-library{padding:14px}.mi-forecast-topic-tabs{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:7px}.mi-forecast-topic-tabs button{white-space:nowrap;scroll-snap-align:start;flex-shrink:0}.mi-forecast-evidence-row{flex-direction:column;gap:4px}.mi-forecast-evidence-row small{max-width:100%;text-align:left}.mi-forecast-evidence-row small a{display:inline-block;margin-left:6px}}
+
+/* v5.0 — previsões mais limpas */
+.mi-forecast-page-simplified{gap:18px}
+.mi-forecast-title-simple h1{margin-bottom:6px}
+.mi-forecast-title-simple p{max-width:560px}
+.mi-forecast-form-simple,.mi-forecast-output.simple,.mi-forecast-pane.compact,.mi-forecast-library-compact{border-radius:10px;background:#141414;border-color:#2e2e2e}
+.mi-forecast-form-top.simple h2{margin:0 0 4px;font-size:18px}
+.mi-forecast-form-top.simple p{margin:0;color:#a7a7a7;font-size:12px;line-height:1.55}
+.mi-forecast-question-row.simple{margin-top:14px}
+.mi-forecast-controls.simple{grid-template-columns:1fr 1fr auto;gap:12px;margin-top:14px}
+.mi-forecast-controls.simple label{font-size:12px;color:#b7b7b7}
+.mi-forecast-controls.simple select,.mi-forecast-controls.simple input{margin-top:6px}
+.mi-forecast-library-head.compact{margin-bottom:14px}
+.mi-forecast-library-head.compact h2{font-size:18px;margin:6px 0 0}
+.mi-forecast-library-compact{padding:18px}
+.mi-forecast-question-grid.compact{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mi-forecast-output.simple .mi-forecast-output-head{margin-bottom:16px}
+.mi-forecast-kpis.simple{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.mi-forecast-kpis.simple>div{padding:14px;background:#1a1a1a;border:1px solid #2d2d2d;border-radius:7px}
+.mi-forecast-kpis.simple>div span{display:block;font-size:11px;color:#a0a0a0;margin-bottom:6px}
+.mi-forecast-kpis.simple>div strong{display:block;font-size:18px;line-height:1.3;letter-spacing:-.02em;color:#f5f5f5}
+.mi-forecast-kpis.simple>div small{display:block;margin-top:6px;font-size:11px;color:#b3b3b3}
+.mi-forecast-meta.compact{margin-top:10px;font-size:11px;color:#969696}
+.mi-forecast-two-col.simple{grid-template-columns:1.1fr .9fr;gap:14px}
+.mi-forecast-pane.compact h2{font-size:18px;margin:0 0 10px}
+.mi-forecast-answer-hint.compact{margin:0;color:#9b9b9b;font-size:12px}
+.mi-forecast-answer.compact{margin:0;padding:16px;border-radius:8px;background:#1b1b1b;border-color:#343434;gap:10px}
+.mi-forecast-answer.compact>strong{font-size:16px}
+.mi-forecast-mini-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mi-forecast-mini-point{background:#141414;border:1px solid #313131;border-radius:6px;padding:10px}
+.mi-forecast-mini-point span{display:block;font-size:11px;color:#9e9e9e;margin-bottom:4px}
+.mi-forecast-mini-point strong{display:block;font-size:14px;color:#fff;overflow-wrap:anywhere}
+.mi-forecast-answer-split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mi-forecast-answer-split>div{background:#161616;border:1px solid #2e2e2e;border-radius:6px;padding:11px}
+.mi-forecast-answer-split h4{margin:0 0 6px;font-size:12px;color:#ececec}
+.mi-forecast-answer-split p{margin:0;font-size:12px;line-height:1.6;color:#c3c3c3}
+.mi-forecast-method-summary.compact{margin-top:2px}
+.mi-forecast-disclaimer.compact{padding-top:14px}
+@media(max-width:900px){.mi-forecast-two-col.simple{grid-template-columns:1fr}.mi-forecast-question-grid.compact{grid-template-columns:1fr}.mi-forecast-kpis.simple{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:700px){.mi-forecast-controls.simple{grid-template-columns:1fr 1fr}.mi-forecast-controls.simple .mi-forecast-run{grid-column:1/-1}.mi-forecast-library-compact{padding:14px}}
+@media(max-width:520px){.mi-forecast-kpis.simple,.mi-forecast-mini-points,.mi-forecast-answer-split,.mi-forecast-controls.simple{grid-template-columns:1fr}.mi-forecast-chart{height:250px}.mi-forecast-title-simple p{font-size:12px}}

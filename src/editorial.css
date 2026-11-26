@@ -1,0 +1,123 @@
+/* Math Investing v4.4 — editorial imagery. Restrained monochrome art: never data. */
+.mi-editorial-hero,
+.mi-editorial-news {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 13px;
+  border: 1px solid #303030;
+  background: #131313;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+}
+.mi-editorial-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 222px;
+  padding: 29px 30px;
+  margin-bottom: 0;
+}
+.mi-editorial-art,
+.mi-editorial-news-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: 64%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.mi-editorial-art img,
+.mi-editorial-news-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(1) contrast(1.06) brightness(.79);
+  opacity: .87;
+}
+.mi-editorial-art:after,
+.mi-editorial-news-art:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #131313 1%, rgba(19,19,19,.93) 18%, rgba(19,19,19,.32) 72%, rgba(19,19,19,.09) 100%),linear-gradient(0deg,rgba(19,19,19,.48),transparent 55%);
+}
+.mi-editorial-hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: min(65%, 690px);
+  min-width: 0;
+}
+.mi-editorial-hero h1 {
+  max-width: 590px;
+  font-weight: 750;
+  font-size: clamp(29px, 2.8vw, 43px);
+  line-height: 1.13;
+  letter-spacing: -.045em;
+  margin: 9px 0 11px;
+  text-wrap: balance;
+}
+.mi-editorial-hero h1 span {color:#fff!important}
+.mi-editorial-hero p {max-width: 420px;color: #c7c7c7;font-size: 13px;line-height: 1.65;margin: 0;}
+.mi-editorial-hero .hero-overline {margin-bottom: 15px;}
+.mi-editorial-hero .eyebrow {color:#e8e8e8!important;}
+.mi-editorial-hero .hero-date {color: #a3a3a3;}
+.mi-editorial-hero .hero-action {flex: 0 0 auto;position:relative;z-index:1;margin-bottom:2px;box-shadow:0 8px 28px rgba(0,0,0,.25);}
+.mi-editorial-news {
+  min-height: 236px;
+  display: flex;
+  align-items: center;
+  padding: 33px 37px;
+  background: #141414!important;
+  border-color: #343434!important;
+}
+.mi-editorial-news-art {width: 68%;}
+.mi-editorial-news-art img {filter: grayscale(1) contrast(1.17) brightness(.7); opacity:.9;}
+.mi-editorial-news-art:after {background: linear-gradient(90deg,#141414 0%,rgba(20,20,20,.95) 18%,rgba(20,20,20,.38) 67%,rgba(20,20,20,.1)),linear-gradient(0deg,rgba(20,20,20,.32),transparent 58%)}
+.mi-editorial-news-copy {position:relative;z-index:1;max-width:min(64%,610px)}
+.mi-editorial-news h2 {font-size:clamp(24px,2.5vw,34px);font-weight:740;line-height:1.23;letter-spacing:-.035em;margin:12px 0 11px;text-wrap:balance;}
+.mi-editorial-news h2 em {color:#fff!important;font-style:normal;}
+.mi-editorial-news p {font-size:13px;color:#c7c7c7;line-height:1.65;max-width:480px;}
+.mi-editorial-news .feature-kicker {color:#ddd;}
+/* A polished but quiet interaction layer; no animation on market data. */
+.metric-card,.global-row,.source-card,.nav-link {transition:border-color .17s ease,background-color .17s ease,box-shadow .17s ease;}
+.metric-card:hover,.source-card:hover {border-color:#4d4d4d!important;box-shadow:0 6px 22px rgba(0,0,0,.12)!important;}
+.metric-card:focus-visible,.mi-editorial-hero button:focus-visible,.news-page-panel button:focus-visible {outline:2px solid #e5e5e5;outline-offset:3px;}
+@media(max-width:1180px){
+  .mi-editorial-hero{min-height:200px;padding:24px 25px;}
+  .mi-editorial-hero-copy{max-width:70%;}
+  .mi-editorial-hero .hero-action{max-width:165px;white-space:normal;text-align:left;}
+  .mi-editorial-news-copy{max-width:72%;}
+}
+@media(max-width:800px){
+  .mi-editorial-hero{padding:24px 21px;min-height:190px;}
+  .mi-editorial-art{width:77%;}
+  .mi-editorial-art:after {background:linear-gradient(90deg,#131313 0%,rgba(19,19,19,.9) 29%,rgba(19,19,19,.47) 79%,rgba(19,19,19,.32));}
+  .mi-editorial-hero-copy{max-width:80%;}
+  .mi-editorial-hero .hero-action{display:none;}
+  .mi-editorial-news{padding:27px 24px;min-height:210px;}
+  .mi-editorial-news-copy{max-width:82%;}
+}
+@media(max-width:560px){
+  .mi-editorial-hero{min-height:196px;padding:23px 18px;border-radius:10px;}
+  .mi-editorial-art{width:100%;}
+  .mi-editorial-art img{object-position:68% center;opacity:.6;}
+  .mi-editorial-art:after{background:linear-gradient(90deg,rgba(17,17,17,.98),rgba(17,17,17,.88) 48%,rgba(17,17,17,.45)),linear-gradient(0deg,rgba(17,17,17,.55),transparent);}
+  .mi-editorial-hero-copy{max-width:100%;}
+  .mi-editorial-hero h1{font-size:clamp(27px,7.5vw,34px);max-width:430px;}
+  .mi-editorial-hero p{font-size:12px;max-width:330px;}
+  .mi-editorial-hero .hero-overline{flex-wrap:wrap;gap:7px 10px;margin-bottom:11px;}
+  .mi-editorial-hero .hero-date{font-size:10px;}
+  .mi-editorial-news{min-height:214px;padding:24px 19px;}
+  .mi-editorial-news-art{width:100%;}
+  .mi-editorial-news-art img{opacity:.55;object-position:75% center;}
+  .mi-editorial-news-art:after{background:linear-gradient(90deg,rgba(19,19,19,.98),rgba(19,19,19,.88) 55%,rgba(19,19,19,.43)),linear-gradient(0deg,rgba(19,19,19,.36),transparent);}
+  .mi-editorial-news-copy{max-width:100%;}
+  .mi-editorial-news h2{font-size:clamp(23px,6vw,29px);}
+  .mi-editorial-news p{font-size:12px;max-width:315px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .metric-card,.global-row,.source-card,.nav-link{transition:none!important;}
+}

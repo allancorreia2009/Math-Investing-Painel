@@ -1,0 +1,21 @@
+.mi-provider-diagnostics{background:#151515;border:1px solid #343434;border-radius:10px;padding:22px;min-width:0}
+.mi-provider-diagnostics-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:16px}
+.mi-provider-diagnostics h2{display:flex;align-items:center;gap:9px;font-size:18px;color:#fafafa;margin:0 0 6px}
+.mi-provider-diagnostics-head p{font-size:12px;color:#b0b0b0;margin:0}
+.mi-provider-diagnostics-head button{display:inline-flex;align-items:center;gap:8px;background:#f0f0f0;color:#111;border:1px solid #fff;border-radius:6px;font-size:12px;font-weight:650;white-space:nowrap;padding:10px 13px;cursor:pointer}
+.mi-provider-diagnostics-head button:disabled{opacity:.6;cursor:wait}
+.mi-provider-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.mi-provider-item{min-width:0;background:#1b1b1b;border:1px solid #343434;border-radius:7px;padding:13px}
+.mi-provider-line{display:flex;justify-content:space-between;align-items:center;gap:9px}
+.mi-provider-line>strong{font-size:13px;color:#f4f4f4}
+.mi-provider-state{font-size:10px;font-weight:600;border:1px solid #494949;border-radius:20px;padding:4px 7px;color:#d4d4d4;white-space:nowrap}
+.mi-provider-state.ok{background:#19241e;border-color:#365541;color:#bfe4ca}
+.mi-provider-state.degraded,.mi-provider-state.limited{background:#2c261a;border-color:#73633b;color:#f1d8a7}
+.mi-provider-state.error,.mi-provider-state.needs-key{background:#291e1e;border-color:#634545;color:#ebc4c4}
+.mi-provider-item p{font-size:11px;line-height:1.5;color:#adadad;min-height:32px;margin:9px 0}
+.mi-provider-item small{display:flex;align-items:center;gap:5px;color:#919191;font-size:10px}
+.mi-provider-warning{border-top:1px solid #383838;margin-top:10px;padding-top:8px;line-height:1.5;color:#bdbdbd;font-size:11px;overflow-wrap:anywhere}
+.mi-provider-footnote,.mi-provider-cvm{display:flex;align-items:center;gap:8px;font-size:11px;line-height:1.55;color:#aaa;margin-top:14px}
+.mi-provider-error{font-size:12px;color:#f2c9c9;margin-top:10px}
+@media(max-width:950px){.mi-provider-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.mi-provider-diagnostics{padding:15px}.mi-provider-grid{grid-template-columns:1fr}.mi-provider-diagnostics-head{align-items:flex-start;flex-direction:column}.mi-provider-diagnostics-head button{width:100%;justify-content:center}}

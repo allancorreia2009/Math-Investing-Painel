@@ -1,0 +1,81 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql" url = env("DATABASE_URL") }
+model User {
+  id String @id @default(uuid())
+  email String @unique
+  passwordHash String
+  createdAt DateTime @default(now())
+  positions Position[]
+  alerts AlertRule[]
+  notifications Notification[]
+}
+model Asset {
+  symbol String @id
+  name String
+  sector String?
+  snapshots QuoteSnapshot[]
+}
+model QuoteSnapshot {
+  id String @id @default(uuid())
+  assetSymbol String
+  asset Asset @relation(fields:[assetSymbol],references:[symbol])
+  price Decimal @db.Decimal(20,6)
+  source String
+  observedAt DateTime
+  receivedAt DateTime @default(now())
+  @@index([assetSymbol,observedAt])
+}
+model AnalysisSnapshot {
+  id String @id @default(uuid())
+  symbol String
+  score Int?
+  confidence Int
+  status String
+  reasons Json
+  technical Json
+  asOf DateTime @default(now())
+  @@index([symbol,asOf])
+}
+model Position {
+  id String @id @default(uuid())
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  symbol String
+  quantity Decimal @db.Decimal(20,6)
+  entryPrice Decimal @db.Decimal(20,6)
+  acquiredAt DateTime
+  @@index([userId,symbol])
+}
+model AlertRule {
+  id String @id @default(uuid())
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  symbol String
+  type String
+  threshold Decimal? @db.Decimal(20,6)
+  enabled Boolean @default(true)
+  cooldownMinutes Int @default(1440)
+  lastTriggeredAt DateTime?
+  @@index([symbol,enabled])
+}
+model Notification {
+  id String @id @default(uuid())
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  alertRuleId String?
+  title String
+  body String
+  evidence Json
+  createdAt DateTime @default(now())
+  readAt DateTime?
+  @@index([userId,createdAt])
+}
+model ProviderSync {
+  id String @id @default(uuid())
+  provider String
+  resource String
+  status String
+  detail String?
+  updatedAt DateTime @default(now())
+  @@index([provider,resource,updatedAt])
+}

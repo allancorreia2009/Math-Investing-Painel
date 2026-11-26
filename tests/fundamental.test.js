@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {assessFundamentals} from '../server/intelligence/fundamental.js';
+const now=new Date('2026-11-18T12:00:00Z');
+const source=[{provider:'CVM',url:'https://dados.cvm.gov.br/',publishedAt:'2026-11-01',verified:true}];
+const complete={symbol:'BBAS3',sector:'Bancos',price:25,metrics:{pe:4,pb:.7,roe:18,basel:15,npl:2,efficiency:40},historical:{pe:6,pb:1},sectorAverages:{pe:7,pb:1.2},sources:source,asOf:'2026-11-01',now};
+test('sem dados não emite compra nem preço inventado',()=>{const a=assessFundamentals({symbol:'BBAS3'});assert.equal(a.sinal,'INCONCLUSIVO');assert.equal(a.veredito_preco,'Dado não disponível');assert.ok(a.pendencias.length>0)});
+test('bancos priorizam Basileia e NPL e não dívida/EBITDA',()=>{const a=assessFundamentals(complete);assert.ok(a.indicadores.some(x=>x.nome==='basel'));assert.ok(!a.indicadores.some(x=>x.nome==='netDebtEbitda'))});
+test('com referências verificáveis cenário favorável pode gerar sinal educativo',()=>{const a=assessFundamentals(complete);assert.equal(a.veredito_preco,'Barata');assert.equal(a.sinal,'COMPRAR');assert.equal(a.confianca,'média')});
+test('sem referência setorial fica inconclusivo',()=>{const a=assessFundamentals({...complete,sectorAverages:{}});assert.equal(a.sinal,'INCONCLUSIVO')});
+test('dados desatualizados não geram sinal',()=>{const a=assessFundamentals({...complete,asOf:'2024-01-01'});assert.equal(a.sinal,'INCONCLUSIVO')});
+test('sem fonte verificada não gera sinal',()=>{const a=assessFundamentals({...complete,sources:[{...source[0],verified:false}]});assert.equal(a.sinal,'INCONCLUSIVO')});

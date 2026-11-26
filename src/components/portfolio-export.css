@@ -1,0 +1,34 @@
+.modal-backdrop.mi-export-backdrop{z-index:160;align-items:center;padding:20px;overflow-y:auto}
+.mi-export-modal{background:#161616;color:#f5f5f5;border:1px solid #414141;border-radius:12px;width:min(630px,100%);max-height:min(92vh,850px);overflow-y:auto;box-shadow:0 35px 100px #000c;padding:26px}
+.mi-export-header{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.mi-export-header h2{margin:7px 0 9px;font-size:25px;letter-spacing:-.7px}
+.mi-export-header p{font-size:12px;color:#afafaf;margin:0;line-height:1.6}
+.mi-export-close{flex:none;border:1px solid #444;background:#252525;color:#ddd;border-radius:7px;width:34px;height:34px;display:grid;place-items:center;cursor:pointer}
+.mi-export-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:23px 0 16px}
+.mi-export-summary>div{border:1px solid #383838;background:#1d1d1d;border-radius:7px;padding:13px;display:grid;gap:8px;min-width:0}
+.mi-export-summary span{font-size:10px;color:#a3a3a3}.mi-export-summary strong{font-size:17px;overflow-wrap:anywhere}
+.mi-export-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mi-export-choices>button{border:1px solid #404040;background:#202020;color:#ededed;padding:15px;display:flex;align-items:flex-start;gap:12px;text-align:left;border-radius:8px;min-height:104px;cursor:pointer;transition:border-color .15s,background .15s;min-width:0}
+.mi-export-choices>button:hover:not(:disabled){border-color:#a1a1a1;background:#282828}
+.mi-export-choices>button:disabled{opacity:.4;cursor:not-allowed}
+.mi-export-choices>button>span:nth-child(2){display:grid;gap:6px;flex:1;min-width:0}
+.mi-export-choices strong{font-size:12px}.mi-export-choices small{font-size:11px;color:#a7a7a7;line-height:1.5}
+.mi-export-choices>button>svg{flex:none;color:#929292;margin-top:2px}
+.mi-export-icon{border:1px solid #484848;background:#2d2d2d;color:#eee;border-radius:6px;width:37px;height:37px;display:grid;place-items:center;flex:none}
+.mi-export-restore{margin-top:17px;border-top:1px solid #353535;padding:19px 0 5px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.mi-export-restore>div{display:flex;align-items:center;gap:11px;flex:1;min-width:200px}
+.mi-export-restore>div>svg{color:#b6b6b6;flex:none}
+.mi-export-restore>div>span{display:grid;gap:5px}
+.mi-export-restore strong{font-size:12px}
+.mi-export-restore small{font-size:10px;color:#a0a0a0;line-height:1.5}
+.mi-export-restore>label{color:#ededed;border:1px solid #777;padding:11px 12px;border-radius:6px;font-weight:650;font-size:11px;cursor:pointer}
+.mi-export-restore input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.mi-export-restore>label:focus-within,.mi-export-restore>label:hover{background:#303030}
+.mi-export-footer{margin-top:19px;padding-top:14px;border-top:1px solid #363636;display:flex;align-items:flex-start;gap:10px;color:#9c9c9c;font-size:10px;line-height:1.6}
+.mi-export-footer>svg{flex:none}.mi-export-footer>span{flex:1}
+.mi-export-error{font-size:12px;color:#ffb4b4;background:#4a2020;padding:11px 13px;border-radius:5px;line-height:1.5}
+.mi-export-toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.mi-export-toolbar .mi-export-action{display:flex;align-items:center;gap:8px;background:#202020;color:#f2f2f2;border:1px solid #484848;border-radius:6px;padding:11px 14px;font-size:12px;font-weight:700;cursor:pointer}
+.mi-export-toolbar .mi-export-action:hover{border-color:#eee}
+@media(max-width:680px){.mi-export-modal{padding:18px;max-height:calc(100dvh - 22px)}.mi-export-summary{gap:6px}.mi-export-summary>div{padding:10px}.mi-export-summary strong{font-size:14px}.mi-export-choices{grid-template-columns:minmax(0,1fr)}.mi-export-choices>button{min-height:83px}.mi-export-restore{align-items:stretch}.mi-export-restore>label{text-align:center}.mi-export-toolbar{justify-content:stretch}.mi-export-toolbar>button{flex:1;justify-content:center}.mi-export-header h2{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.mi-export-choices>button{transition:none}}

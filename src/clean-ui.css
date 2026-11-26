@@ -1,0 +1,142 @@
+/* Math Investing — camada de legibilidade. Mantém a identidade monocromática
+   e não altera componentes, dados ou regras do motor financeiro. */
+:root { --mi-body: #eeeeee; --mi-secondary: #b0b0b0; --mi-faint: #909090; --mi-line: #333; }
+body { line-height: 1.52; }
+.sidebar { width: 236px; padding-inline: 12px; }
+.main-shell { margin-left: 236px; width: calc(100% - 236px); }
+.nav-section-name { font-size: 10px; letter-spacing: .09em; margin-bottom: 10px; }
+.nav-link { min-height: 45px; height: auto; font-size: 13px; line-height: 1.35; gap: 11px; padding: 11px 12px; }
+.workspace-selector, .research-card { display: none; }
+.sidebar .nav-section-name:not(.nav-tools) { display: none; }
+.sidebar .side-bottom { padding-top: 15px; }
+.topbar-left .breadcrumb, .topbar-left .crumb-chevron { display: none; }
+.workspace-details strong { font-size: 12px; }
+.workspace-details small { font-size: 11px; }
+.topbar { height: 66px; padding-inline: 30px; }
+.topbar-left, .header-connection { font-size: 12px; }
+.header-search { font-size: 12px; }
+.content-area { padding: 30px 30px 0; gap: 24px; max-width: 1520px; }
+.hero-head h1 { font-size: clamp(30px,2.5vw,39px); letter-spacing: -.045em; line-height: 1.18; }
+.hero-head p, .page-title p { font-size: 13px; line-height: 1.65; max-width: 65ch; }
+.eyebrow { font-size: 10px; letter-spacing: .09em; color: #b3b3b3 !important; }
+.hero-overline { margin-bottom: 9px; }
+.metric-card { min-height: 132px; padding: 18px; }
+.metric-top { font-size: 13px; }
+.metric-value { font-size: clamp(20px,1.8vw,27px); font-variant-numeric: tabular-nums; }
+.metric-tag { font-size: 11px; }
+.change { font-size: 12px; }
+.panel { padding: 22px; }
+.card-heading h3, .feature-title h3 { line-height: 1.3; }
+.card-heading p { font-size: 13px; line-height: 1.55; }
+.news-content strong { font-size: 13px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.news-meta { font-size: 11px; }
+.asset-table th { font-size: 11px; letter-spacing: .035em; }
+.asset-table td { font-size: 12px; }
+.chart-footnote { line-height: 1.5; }
+
+/* Radar resumido, com fontes e pendências sob demanda */
+.mi-radar-v5 { color: var(--mi-body); }
+.mi-radar-v5 .mi-radar-head { margin: 0 0 18px; gap: 16px; }
+.mi-section-kicker { color: #aaa; font-size: 12px; font-weight: 600; }
+.mi-radar-v5 .mi-radar-head h1 { font-size: clamp(27px,2.4vw,36px); letter-spacing: -.045em; font-weight: 690; line-height: 1.16; margin: 7px 0; }
+.mi-radar-v5 .mi-radar-head p { font-size: 13px; line-height: 1.5; margin: 0; color: var(--mi-secondary); }
+.mi-radar-v5 .mi-radar-refresh { height: 36px; padding: 0 13px; background: #242424; border: 1px solid #3a3a3a; color: #eee; border-radius: 6px; font-size: 12px; white-space: nowrap; }
+.mi-spin { animation: rotation 1.6s linear infinite; }
+.mi-method-notice { border: 1px solid #333; border-radius: 7px; background: #161616; margin-bottom: 18px; }
+.mi-method-notice summary { display: flex; align-items: center; gap: 10px; padding: 12px 15px; cursor: pointer; font-size: 13px; font-weight: 600; list-style: none; color: #ddd; }
+.mi-method-notice summary::-webkit-details-marker,.mi-clean-details summary::-webkit-details-marker { display: none; }
+.mi-method-notice summary>span { flex: 1; }
+.mi-method-notice p { margin: 0; padding: 0 15px 15px 41px; color: #bbb; line-height: 1.65; font-size: 13px; max-width: 95ch; }
+.mi-disclosure-chevron { transition: transform .18s ease; }
+[open] > summary .mi-disclosure-chevron { transform: rotate(180deg); }
+.mi-radar-v5 .mi-radar-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(290px,1fr)); gap: 15px; align-items: start; }
+.mi-radar-v5 .mi-clean-card { min-height: 0; padding: 19px; gap: 0; border: 1px solid #303030 !important; background: #151515 !important; border-radius: 8px !important; }
+.mi-clean-heading { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; padding-bottom: 17px; border-bottom: 1px solid var(--mi-line); }
+.mi-clean-heading h2 { font-size: 18px; font-weight: 750; line-height: 1.3; margin: 0 0 3px; }
+.mi-clean-heading div>span { font-size: 12px; color: #aaa; }
+.mi-clean-provider { font-size: 10px; color: #aaa; border: 1px solid #383838; border-radius: 4px; padding: 5px 7px; white-space: nowrap; }
+.mi-clean-evaluation { display: flex; flex-direction: column; gap: 5px; padding: 17px 0 11px; }
+.mi-clean-label { font-size: 11px; color: #aaa; font-weight: 550; }
+.mi-clean-evaluation>strong { font-size: 20px; font-weight: 720; letter-spacing: -.02em; line-height: 1.2; overflow-wrap: anywhere; }
+.mi-clean-confidence { font-size: 11px; color: #a8a8a8; }
+.mi-clean-verdict { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 11px 0 12px; border-top: 1px solid #292929; font-size: 12px; color: #aaa; }
+.mi-clean-verdict strong { font-size: 13px; color: #eee; font-weight: 600; }
+.mi-clean-summary { font-size: 12px; line-height: 1.6; color: #bababa; margin: 0 0 13px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.mi-clean-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; padding: 10px 0 16px; }
+.mi-clean-metric { min-width: 0; display: flex; flex-direction: column; gap: 6px; background: #1e1e1e; border: 1px solid #2f2f2f; border-radius: 5px; padding: 10px; }
+.mi-clean-metric span { font-size: 11px; line-height: 1.3; color: #aaa; }
+.mi-clean-metric strong { font-size: 13px; font-weight: 650; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.mi-clean-empty { grid-column: 1/-1; font-size: 12px; color: #aaa; margin: 0; line-height: 1.55; }
+.mi-clean-details { border-top: 1px solid #303030; border-bottom: 1px solid #303030; margin-bottom: 13px; }
+.mi-clean-details summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; font-size: 12px; color: #eee; font-weight: 550; padding: 13px 0; list-style: none; }
+.mi-clean-detail-count { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 400; color: #a6a6a6; }
+.mi-clean-details-body { padding: 2px 0 12px; }
+.mi-detail-block { margin-bottom: 17px; }
+.mi-detail-block h3 { font-size: 12px; font-weight: 650; margin: 0 0 10px; color: #eee; }
+.mi-detail-block ul { padding-left: 17px; margin: 0; color: #b8b8b8; font-size: 12px; line-height: 1.65; }
+.mi-detail-block li+li { margin-top: 5px; }
+.mi-clean-evidence-table { display: flex; flex-direction: column; gap: 0; border-top: 1px solid #292929; }
+.mi-clean-evidence-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; border-bottom: 1px solid #292929; padding: 10px 0; }
+.mi-clean-evidence-row>div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mi-clean-evidence-row span { font-size: 12px; }
+.mi-clean-evidence-row small { color: #929292; font-size: 11px; overflow-wrap: anywhere; }
+.mi-clean-evidence-row>strong { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 650; }
+.mi-clean-provider-error { font-size: 11px; line-height: 1.55; color: #b1b1b1; overflow-wrap: anywhere; }
+.mi-clean-record { display: flex; align-items: flex-start; gap: 6px; color: #aaa; font-size: 11px; line-height: 1.6; }
+.mi-clean-source-links { display: flex; flex-wrap: wrap; gap: 15px; margin: 15px 0 2px; }
+.mi-clean-source-links a { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.mi-radar-v5 .mi-clean-action { width: 100%; display: flex; align-items: center; justify-content: space-between; border-radius: 5px !important; background: #262626 !important; border: 1px solid #414141 !important; padding: 12px 13px !important; font-size: 12px; font-weight: 600; color: #f2f2f2 !important; }
+.mi-clean-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 15px; margin: 18px 0 0; font-size: 11px; line-height: 1.5; color: #999; }
+.mi-radar-v5 .mi-error,.mi-radar-v5 .mi-loading { padding: 14px 16px; margin: 0 0 15px; background: #1a1a1a; border: 1px solid #333; color: #bbb; border-radius: 7px; font-size: 13px; }
+@media(max-width:1100px) { .mi-radar-v5 .mi-radar-grid { grid-template-columns: repeat(auto-fit,minmax(270px,1fr)); } }
+@media(max-width:800px) { .sidebar { width: 236px; } .main-shell { width: 100%; margin-left: 0; } .content-area { padding: 23px 19px 0; } .topbar { padding-inline: 18px; } }
+@media(max-width:540px) { .mi-radar-v5 .mi-radar-head { align-items: stretch; } .mi-radar-v5 .mi-radar-refresh { align-self: flex-start; } .mi-radar-v5 .mi-radar-grid { grid-template-columns: minmax(0,1fr); gap: 12px; } .mi-radar-v5 .mi-clean-card { padding: 16px; } .mi-clean-metrics { grid-template-columns: repeat(3,minmax(0,1fr)); } .content-area { padding: 20px 14px 0; } .metric-top { font-size: 12px; } .metric-tag { font-size: 10px; } }
+@media(prefers-reduced-motion:reduce) { .mi-disclosure-chevron,.mi-spin { transition: none; animation: none; } }
+
+/* Identificação visual de empresas no radar, sem excesso de informação */
+.mi-clean-asset-ident{display:flex;align-items:center;gap:11px;min-width:0}
+.mi-clean-asset-ident>div{min-width:0}
+.mi-clean-asset-ident h2{white-space:nowrap}
+.mi-clean-asset-ident span{overflow-wrap:anywhere}
+@media(max-width:480px){.mi-clean-asset-ident{gap:8px}.mi-clean-provider{font-size:9px;white-space:normal;text-align:right}}
+
+/* v5.0 — sinal do modelo mais claro */
+.mi-clean-evaluation-buy strong{color:#f4f4f4}
+.mi-clean-evaluation-watch strong{color:#f4f4f4}
+.mi-clean-evaluation-avoid strong{color:#f4f4f4}
+.mi-clean-evaluation-neutral strong{color:#e8e8e8}
+.mi-clean-signal-note{display:inline-flex;align-items:center;align-self:flex-start;padding:5px 8px;border-radius:999px;border:1px solid #3f3f3f;background:#1e1e1e;font-size:10px;letter-spacing:.03em;text-transform:uppercase;color:#d7d7d7}
+.mi-clean-evaluation-buy .mi-clean-signal-note{border-color:#4d6a55;background:#1a211c;color:#dce7df}
+.mi-clean-evaluation-watch .mi-clean-signal-note{border-color:#595959;background:#1e1e1e;color:#dfdfdf}
+.mi-clean-evaluation-avoid .mi-clean-signal-note{border-color:#6a4a4a;background:#231919;color:#ecdcdc}
+.mi-clean-evaluation-neutral .mi-clean-signal-note{border-color:#444;background:#1d1d1d;color:#cfcfcf}
+
+/* V5.2: diferença explícita entre indicador disponível e CVM verificada */
+.mi-data-quality-note { font-size: 12px; color: #b7b7b7; line-height: 1.6; margin: 0 0 9px; overflow-wrap:anywhere; }
+.mi-data-quality-note code,.mi-method-notice code { color: #f0f0f0; background: #252525; border:1px solid #393939; border-radius:4px; padding:2px 4px; white-space:normal; overflow-wrap:anywhere; }
+.mi-clean-confidence { line-height: 1.55; }
+
+/* v5.3 — importação CVM assistida, sem alterar a identidade monocromática. */
+.mi-cvm-assistant{border:1px solid #383838;border-radius:8px;background:#151515;padding:15px 18px;margin:0 0 18px;color:#eaeaea}
+.mi-cvm-assistant-main{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.mi-cvm-assistant-main strong{font-size:13px;font-weight:700;color:#f0f0f0}
+.mi-cvm-assistant-main p{font-size:12px;color:#b1b1b1;line-height:1.55;margin:5px 0 0}
+.mi-cvm-assistant-main button{background:#efefef;color:#111;border:1px solid #ddd;border-radius:5px;padding:10px 14px;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0}
+.mi-cvm-assistant-main button:disabled{opacity:.5;cursor:wait}
+.mi-cvm-assistant>small{font-size:10px;color:#929292;display:block;margin-top:10px;line-height:1.45}
+.mi-cvm-feedback{font-size:11px;margin:10px 0 0;color:#cadacb;line-height:1.5}
+.mi-cvm-feedback-error{color:#f1c7c7}
+.mi-cvm-log{margin-top:9px;font-size:11px}.mi-cvm-log summary{cursor:pointer;color:#bdbdbd}
+.mi-cvm-log pre{font-size:10px;white-space:pre-wrap;overflow-wrap:anywhere;background:#0d0d0d;border:1px solid #333;border-radius:4px;padding:9px;color:#ccc;max-height:160px;overflow:auto}
+@media(max-width:620px){.mi-cvm-assistant-main{align-items:stretch;flex-direction:column}.mi-cvm-assistant-main button{width:100%}}
+
+/* v5.4 — triagem de compra, com evidências resumidas e sem confundir sinal com recomendação. */
+.mi-clean-verdict{align-items:flex-start}
+.mi-clean-verdict>strong{max-width:60%;text-align:right}
+.mi-clean-summary{-webkit-line-clamp:4}
+.mi-screening-evidence{border-top:1px solid #282828;padding:7px 0 10px;display:flex;flex-direction:column;gap:7px}
+.mi-screening-evidence p{display:flex;align-items:flex-start;gap:8px;color:#bbb;font-size:11px;line-height:1.5;margin:0}
+.mi-screening-evidence span{flex-shrink:0;border:1px solid #494949;border-radius:3px;display:inline-flex;justify-content:center;align-items:center;width:17px;height:17px;font-size:12px;font-weight:700}
+.mi-evidence-positive{color:#a4c8b1;background:#19221c}
+.mi-evidence-risk{color:#e0b1a5;background:#241b1a}
+@media(max-width:460px){.mi-clean-verdict>strong{max-width:65%}}
