@@ -62,6 +62,6 @@ export function compareFixedIncome(input, references) {
         .map(year=>({year,net:project(product,year*365).totals.netTotal}));
     } catch(error){selectedIssue=error.message;}
   }
-  return {principal,days:term,selected,selectedIssue,evolution,ranking:ranking.slice(0,3),unavailable,
+  return {principal,days:term,selected,selectedIssue,evolution,ranking,unavailable,
     difference:ranking.length>=2?Math.round((ranking[0].netTotal-ranking[1].netTotal)*100)/100:null};
 }
