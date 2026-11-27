@@ -103,3 +103,60 @@ body { background:var(--bg); color:var(--text); }
 .content-area .mi-clean-metric { background:#192c22; border-color:#304438; }
 .content-area .research.fixed-research { background:#0d1613; border-color:#263a31; }
 .content-area .research .fixed-submit { background:#9ee8bd; color:#092016; border-color:#9ee8bd; }
+
+/* A restrained, information-first treatment for the market dashboard. */
+:root {
+  --bg:#101312; --sidebar:#151917; --card:#191e1b; --card-2:#202622;
+  --border:#3a433d; --border-soft:#303832; --grid-line:#303832;
+  --text:#f1f2ed; --muted:#b7beb8; --muted-2:#a6afa8;
+  --accent:#9bc7aa; --accent-strong:#b1d4bc;
+}
+.content-area { gap:22px; }
+.content-area .mi-editorial-hero {
+  min-height:0; padding:8px 0 16px; border:0; border-bottom:1px solid var(--border-soft);
+  border-radius:0; background:transparent;
+}
+.mi-editorial-hero .mi-editorial-art { display:none; }
+.content-area .mi-editorial-hero h1,
+.content-area .research h2,.content-area .day-heading h2 {
+  font-family:inherit; font-weight:650; letter-spacing:-.025em;
+}
+.content-area .mi-editorial-hero h1 { font-size:clamp(1.8rem,3vw,2.5rem); }
+.content-area .mi-editorial-hero p { font-size:1rem; }
+.content-area .hero-action { background:transparent; border-color:var(--border); color:var(--text); }
+.content-area .hero-action:hover { background:var(--card-2); }
+.content-area .panel,.content-area .metric-card,.content-area .portfolio-stat,.content-area .market-kpi,
+.content-area .research { border-radius:4px; }
+.content-area .metric-card:after { display:none; }
+.content-area .metric-icon { background:transparent!important; color:var(--muted)!important; }
+.content-area .metric-top,.sidebar .nav-link,.topbar .header-search { font-size:.875rem; }
+.content-area .eyebrow { color:var(--muted); letter-spacing:.07em; }
+.content-area .news-feature { background:var(--card); border-color:var(--border-soft); }
+.content-area .mi-editorial-news-art { opacity:.25; }
+.content-area .mi-plan-home-banner { box-shadow:none; border-radius:4px; }
+@media (max-width:640px) {
+  .content-area .mi-editorial-hero { min-height:0; }
+}
+
+/* Keep the dashboard focused on its figures and primary actions. */
+.content-area .mi-plan-home-banner {
+  padding:0 0 12px; margin:0; background:transparent; border:0;
+  border-bottom:1px solid var(--border-soft); border-radius:0; justify-content:flex-start;
+}
+.content-area .mi-plan-home-banner span { font-size:.875rem; letter-spacing:0; color:var(--muted); font-weight:500; }
+.content-area .mi-plan-home-banner button {
+  padding:4px 0; border:0; background:transparent; color:var(--accent-strong); font-size:.875rem;
+}
+.content-area .mi-editorial-news { display:none; }
+.content-area .overview-column > .panel { padding:20px; }
+.content-area .overview-column .card-heading { margin-bottom:12px; }
+.content-area .metric-card:hover,.content-area .source-card:hover { box-shadow:none!important; }
+.content-area .metric-card .metric-icon { display:none; }
+.content-area .sector-tag { background:transparent; border:0; padding:0; }
+.content-area .news-entry .news-arrow { display:none; }
+.content-area .news-entry { box-shadow:none; }
+.sidebar .side-account { border:0; }
+@media(max-width:600px) {
+  .content-area .overview-column > .panel { padding:15px; }
+  .content-area .mi-plan-home-banner { flex-wrap:wrap; }
+}

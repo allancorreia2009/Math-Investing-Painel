@@ -18,6 +18,7 @@ import {normalizeBrapiHistory,normalizeAwesomeQuotes,normalizeAwesomeHistory} fr
 
 const app = express();
 const localBrowser = process.argv.includes('--local-browser');
+const serverless = process.env.MATH_SERVERLESS === 'true';
 const port = localBrowser ? 0 : Number(process.env.PORT || 3001);
 const brapiKey = process.env.BRAPI_API_KEY || process.env.BRAPI_TOKEN || '';
 const awesomeKey = process.env.AWESOME_API_KEY || '';
@@ -387,7 +388,7 @@ function cvmImportSnapshot(){
 app.get('/api/cvm/status',(req,res)=>{res.set('Cache-Control','no-store');res.json(cvmImportSnapshot())});
 app.post('/api/cvm/import',rateLimit({windowMs:20*60_000,limit:5,standardHeaders:'draft-8',legacyHeaders:false}),async(req,res)=>{
   res.set('Cache-Control','no-store');
-  if(process.env.NODE_ENV==='production'||!localOriginAllowed(req))return res.status(403).json({error:'Importação permitida somente no aplicativo local (localhost).'});
+  if(serverless||process.env.NODE_ENV==='production'||!localOriginAllowed(req))return res.status(403).json({error:'Importação permitida somente no aplicativo local (localhost).'});
   if(cvmImport.state==='running')return res.status(409).json({error:'Importação já está em andamento.'});
   const mode=req.body?.mode||'recent';
   if(!['recent','annual'].includes(mode))return res.status(400).json({error:'Modo de importação inválido.'});
@@ -437,7 +438,7 @@ app.post('/api/cvm/import',rateLimit({windowMs:20*60_000,limit:5,standardHeaders
 
 app.get('/api/providers/status',(req,res)=>{
   res.set('Cache-Control','no-store');
-  const cvmDirectory=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../data/cvm');
+  const cvmDirectory=serverless?path.resolve(process.cwd(),'data/cvm'):path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../data/cvm');
   let imported=false;
   try{imported=fs.existsSync(cvmDirectory)&&fs.readdirSync(cvmDirectory).some(name=>/^(?:dfp|itr)_20\d{2}\.json$/.test(name));}catch{/* diretório inacessível: diagnosticar como pendente */}
   res.json({providers:providersStatus(),cvm:{state:imported?'imported':'not-imported'},
@@ -670,16 +671,15 @@ app.post('/api/planner/analyze',rateLimit({windowMs:60_000,limit:8,standardHeade
   if(!checked.ok)return res.status(400).json({error:'Dados de planejamento inválidos.',details:checked.errors});
   try{
     const market=await Promise.all(PLAN_ASSETS.map(async symbol=>{
-      const [quoteResult,historyResult]=await Promise.allSettled([
-        getStock(symbol),remember(`history:${symbol}:1y`,15*60e3,()=>history(symbol,'1y'))
+      const [quoteResult,historyResult,fundamentalResult]=await Promise.allSettled([
+        getStock(symbol),
+        remember(`history:${symbol}:1y`,15*60e3,()=>history(symbol,'1y')),
+        financialService.get(symbol)
       ]);
       const quote=quoteResult.status==='fulfilled'?quoteResult.value:null;
       const historyData=historyResult.status==='fulfilled'?historyResult.value:null;
-      // Documentos e módulos financeiros são independentes das cotações.
-      const fundamentalResult=await financialService.get(symbol,quote).catch(error=>{
-        log.warn('planner_fundamentals_unavailable',{symbol,message:strip(error)});return null;
-      });
-      return {symbol,quote,history:historyData,fundamental:fundamentalResult?.fundamental||null};
+      if(fundamentalResult.status==='rejected')log.warn('planner_fundamentals_unavailable',{symbol,message:strip(fundamentalResult.reason)});
+      return {symbol,quote,history:historyData,fundamental:fundamentalResult.status==='fulfilled'?fundamentalResult.value?.fundamental||null:null};
     }));
     res.set('Cache-Control','no-store');
     res.json(createPlannerReport(checked.value,market));
@@ -690,7 +690,7 @@ app.get('/api/health',(req,res)=>res.json({ok:true,time:nowISO()}));
 
 const __dirname=path.dirname(fileURLToPath(import.meta.url));
 const dist=path.resolve(__dirname,'../dist');
-if(fs.existsSync(dist)){
+if(!serverless&&fs.existsSync(dist)){
   app.use(express.static(dist));
   app.get('*',(req,res)=>res.sendFile(path.join(dist,'index.html')));
 }
@@ -715,11 +715,12 @@ async function monitorOnce(){
   }finally{monitorRunning=false;}
 }
 let intervalId;
-if(process.env.MONITOR_ENABLED==='true'){
+if(!serverless&&process.env.MONITOR_ENABLED==='true'){
   const mins=Math.max(15,Math.min(1440,Number(process.env.MONITOR_INTERVAL_MINUTES)||30));
   intervalId=setInterval(()=>monitorOnce().catch(e=>log.error('monitor_failed',{message:strip(e)})),mins*60_000);
   monitorOnce().catch(e=>log.error('monitor_failed',{message:strip(e)}));
 }
+if(!serverless){
 const server=app.listen({port,host:localBrowser?'127.0.0.1':undefined},()=>{
   const actualPort=server.address().port;
   log.info('server_started',{port:actualPort,brapiConfigured:Boolean(brapiKey)});
@@ -732,3 +733,5 @@ const server=app.listen({port,host:localBrowser?'127.0.0.1':undefined},()=>{
   }
 });
 process.on('SIGTERM',async()=>{if(intervalId)clearInterval(intervalId);server.close();await disconnectPrisma();});
+}
+export {app};

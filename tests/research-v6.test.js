@@ -87,3 +87,11 @@ test('ranking informa lucro e saldo bruto e líquido para o valor e prazo simula
   }
   assert.ok(result.ranking.every((row,i,rows)=>i===0||rows[i-1].netGain>=row.netGain));
 });
+
+test('comparação sem produto selecionado detalha o cenário vencedor',()=>{
+  const input={principal:1000,days:365,manualReferences:{cdiAnnual:13,selicAnnual:13,ipcaAnnual:4}};
+  const result=compareFixedIncome(input,null);
+  assert.ok(result.ranking.length>0);
+  assert.equal(result.selected.product,result.ranking[0].product);
+  assert.throws(()=>compareFixedIncome({...input,product:'invalido'},null),/Produto inválido/);
+});

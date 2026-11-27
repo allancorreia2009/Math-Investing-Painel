@@ -6,7 +6,7 @@ import {pickLatestCvm} from './cvm-model.js';
 import {assessFundamentals} from '../intelligence/fundamental.js';
 import {assessPreliminary} from '../intelligence/preliminary.js';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
-const dataDir=path.join(root,'data','cvm');
+const dataDir=path.join(process.env.MATH_SERVERLESS==='true'?process.cwd():root,'data','cvm');
 const finite=v=>typeof v==='number'&&Number.isFinite(v)?v:null;
 const safeError=e=>String(e?.message||'Fonte indisponível').replace(/([?&](?:token|api_key)=)[^&\s]+/gi,'$1[oculto]').slice(0,130);
 let local={ts:0,snapshots:[]};

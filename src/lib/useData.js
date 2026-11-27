@@ -1,4 +1,5 @@
 import {useEffect,useState} from 'react';
+import {fetchPortfolioQuotes} from './portfolio-quotes.js';
 export async function apiGet(url, signal) {
   const r=await fetch(url,{signal});
   if(!r.ok){let message=`HTTP ${r.status}`;try{const data=await r.json(); message=data.detail||data.error||message}catch{};throw new Error(message)}
@@ -20,4 +21,18 @@ export function useStored(key, defaultValue){
   const [value,setValue]=useState(()=>{try{const stored=localStorage.getItem(key);return stored?JSON.parse(stored):defaultValue}catch{return defaultValue}});
   useEffect(()=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}},[key,value]);
   return [value,setValue];
+}
+export function usePortfolioQuotes(symbols, enabled, refresh=0){
+  const key=symbols.join(',');
+  const [state,setState]=useState({key:'',data:null,loading:false,error:null});
+  useEffect(()=>{
+    if(!enabled||!key)return;
+    const ctrl=new AbortController();
+    setState({key,data:null,loading:true,error:null});
+    fetchPortfolioQuotes(key.split(','),apiGet,ctrl.signal).then(data=>{
+      if(!ctrl.signal.aborted)setState({key,data,loading:false,error:data.failedBatches?'Algumas cotações não puderam ser carregadas.':null});
+    }).catch(error=>{if(!ctrl.signal.aborted)setState({key,data:null,loading:false,error:error.message})});
+    return ()=>ctrl.abort();
+  },[key,enabled,refresh]);
+  return state.key===key?state:{data:null,loading:enabled&&Boolean(key),error:null};
 }
