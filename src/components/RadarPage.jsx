@@ -176,7 +176,12 @@ export default function RadarPage({openAsset}) {
       setStatus({loading:true,error:null});
       try {
         do {
-          const page=await apiGet('/api/radar?offset='+nextOffset.current,abort.signal);
+          // Carrega o primeiro ativo separadamente para exibir resultados sem esperar o lote inteiro.
+          const limit=nextOffset.current===0?1:3;
+          const timeout=AbortSignal.timeout(25000);
+          let page;
+          try{page=await apiGet(`/api/radar?offset=${nextOffset.current}&limit=${limit}`,AbortSignal.any([abort.signal,timeout]));}
+          catch(error){if(timeout.aborted&&!abort.signal.aborted)throw new Error('A consulta ao Radar demorou demais. Verifique as fontes e tente novamente.');throw error;}
           if(abort.signal.aborted)return;
           if(!page.items.length && nextOffset.current<page.total)throw new Error('Lote de ações vazio. Tente novamente.');
           setRows(previous=>[...previous,...page.items]);
@@ -219,7 +224,7 @@ export default function RadarPage({openAsset}) {
     </article>)}</div>:<div className="research-scroll"><table><thead><tr><th>Ativo</th><th>Setor</th><th>Preço</th><th>Dia</th><th>Veredito</th><th>Yield</th><th>P/L</th><th>Fonte e data</th></tr></thead><tbody>
       {filtered.map(item=><tr key={item.symbol}><td><button type="button" onClick={()=>setChosen(item.symbol)}>{item.symbol}</button></td><td>{item.sector}</td><td>{brl(item.quote?.price)}</td><td>{pct(item.quote?.changePercent)}</td><td><Badge item={item}/><p>{purchaseReason(item)}</p></td><td>{pct(item.yield,false)}</td><td>{decimal(item.pe)}</td><td>{item.quote?.source||'—'} · {dateOf(item.quote?.asOf)}</td></tr>)}
     </tbody></table></div>}
-    {status.loading && <p role="status">Carregando ações…</p>}
+    {status.loading && <p role="status">{rows.length?'Carregando as próximas ações…':'Consultando as fontes para carregar a primeira ação…'}</p>}
     {status.error && <p role="alert">{status.error} <button type="button" onClick={()=>setRetry(n=>n+1)}>Tentar novamente</button></p>}
     {!status.loading && !status.error && !filtered.length && <p>Nenhum ativo carregado atende aos filtros.</p>}
     <footer className="research-strip"><small>{rows.length} de {total} ações do catálogo analisadas · {filtered.length} exibidas</small></footer>
