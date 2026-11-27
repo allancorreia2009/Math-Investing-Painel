@@ -1,4 +1,4 @@
-import React,{useState,useEffect,useMemo,useCallback} from 'react';
+import React,{useState,useEffect,useMemo,useCallback,lazy,Suspense} from 'react';
 import {
   Activity, ArrowDownLeft, ArrowDownRight, ArrowRight, ArrowUpRight,
   BarChart3, Bell, BookOpen, BriefcaseBusiness, CalendarDays, Check, ChevronDown,
@@ -9,12 +9,12 @@ import {
   DollarSign, SlidersHorizontal, Send, Trash2, Target, CircleHelp, CircleCheck, Layers, Download
 } from 'lucide-react';
 import MarketChart from './components/MarketChart.jsx';
-import IntelligenceRadar from './components/RadarPage.jsx';
-import InvestmentPlanner from './components/InvestmentPlanner.jsx';
-import FixedIncomePage from './components/FixedResearch.jsx';
 import AssetLogo from './components/AssetLogo.jsx';
-import PortfolioExportModal from './components/PortfolioExportModal.jsx';
-import ProviderDiagnostics from './components/ProviderDiagnostics.jsx';
+const IntelligenceRadar=lazy(()=>import('./components/RadarPage.jsx'));
+const InvestmentPlanner=lazy(()=>import('./components/InvestmentPlanner.jsx'));
+const FixedIncomePage=lazy(()=>import('./components/FixedResearch.jsx'));
+const PortfolioExportModal=lazy(()=>import('./components/PortfolioExportModal.jsx'));
+const ProviderDiagnostics=lazy(()=>import('./components/ProviderDiagnostics.jsx'));
 import {apiGet,useData,useStored,usePortfolioQuotes} from './lib/useData.js';
 import {brl,compact,decimal,finite,pct,when,money,freshness,isPositive} from './lib/format.js';
 
@@ -29,8 +29,9 @@ const PAGES=[
 ];
 const EXTRA=[{id:'fontes',label:'Fontes de dados',icon:Settings2}];
 const NAV_GROUPS=[
-  {title:'Mercado',ids:['visao','mercado','radar','noticias']},
-  {title:'Investimentos',ids:['renda-fixa','carteira','planejamento']},
+  {title:'Início',ids:['visao']},
+  {title:'Acompanhar',ids:['mercado','radar','noticias']},
+  {title:'Organizar',ids:['carteira','planejamento','renda-fixa']},
   {title:'Sistema',ids:['fontes']},
 ].map(group=>({...group,items:group.ids.map(id=>[...PAGES,...EXTRA].find(item=>item.id===id))}));
 const LOGO_COLORS={BBAS3:'#efc64c',TAEE11:'#55b5b0',PETR4:'#4eab76',PETR3:'#4eab76',VALE3:'#e9a17b',ITUB4:'#ed925b',BBDC4:'#d46e7b',WEGE3:'#7c9de4',B3SA3:'#5ba7ca',ABEV3:'#9b97ec',BBSE3:'#d2a454',SUZB3:'#8fb58e',MGLU3:'#73b4ed',AXIA3:'#c6ba71'};
@@ -50,7 +51,7 @@ function PageTitle({eyebrow,title,description,aside}){return <div className="pag
 function DateText(){return <>{new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric',timeZone:'America/Sao_Paulo'}).format(new Date())}</>}
 function ValueCell({value,currency='BRL',digits=2}){return <>{currency==='PCT'?(finite(value)?`${decimal(value,digits)}%`:'—'):currency==='PTS'?decimal(value,digits):currency==='USD'?(finite(value)?`US$ ${decimal(value,digits)}`:'—'):brl(value,digits)}</>}
 
-function Sidebar({page,setPage,mobileOpen,setMobileOpen}){
+function Sidebar({page,setPage,mobileOpen,setMobileOpen,visualMode,setVisualMode,motion,setMotion}){
   useEffect(()=>{
     if(!mobileOpen) return;
     const previousOverflow=document.body.style.overflow;
@@ -66,7 +67,7 @@ function Sidebar({page,setPage,mobileOpen,setMobileOpen}){
     {mobileOpen&&<button type="button" className="sidebar-overlay" aria-label="Fechar menu de navegação" onClick={()=>setMobileOpen(false)}/>}
     <aside id="main-navigation" className={`sidebar ${mobileOpen?'sidebar-open':''}`} role={mobileOpen?'dialog':undefined} aria-modal={mobileOpen?'true':undefined} aria-label="Navegação do Math Investing">
       <button type="button" className="mobile-sidebar-close" aria-label="Fechar menu" onClick={()=>setMobileOpen(false)}><X size={20}/></button>
-      <button className="logo-lockup" onClick={()=>navTo('visao')} aria-label="Math Investing: início"><span className="logo-mark"><svg width="25" height="26" viewBox="0 0 28 28" fill="none"><path d="M3 22V6h5l12 14V6h5v16h-5L8 8v14H3Z" fill="currentColor"/></svg></span><span className="logo-text">math<span>.</span><small>INVESTING</small></span></button>
+      <button className="logo-lockup" onClick={()=>navTo('visao')} aria-label="Math Investing: início"><img className="brand-mark" src="/favicon.svg" alt="" width="44" height="44"/><span className="brand-name"><strong>math<span>.</span></strong><small>INVESTING</small></span></button>
       <nav className="nav-list" aria-label="Menu principal">
         {NAV_GROUPS.map(group=><div key={group.title} className="nav-group">
           <p className="nav-group-label">{group.title}</p>
@@ -75,6 +76,10 @@ function Sidebar({page,setPage,mobileOpen,setMobileOpen}){
           </button>)}
         </div>)}
       </nav>
+      <div className="appearance-controls" aria-label="Aparência">
+        <span>Aparência</span>
+        <div><button type="button" aria-pressed={visualMode==='rgb'} onClick={()=>setVisualMode(visualMode==='rgb'?'calm':'rgb')}>{visualMode==='rgb'?'RGB ligado':'RGB suave'}</button><button type="button" aria-pressed={motion} onClick={()=>setMotion(value=>!value)}>{motion?'Movimento ligado':'Movimento pausado'}</button></div>
+      </div>
       <div className="side-bottom"><div className="research-card"><div className="research-icon"><LineChart size={19}/></div><strong>Análise de mercado</strong><p>Dados e indicadores com fontes identificadas.</p><button onClick={()=>navTo('radar')}>Abrir radar <ArrowUpRight size={15}/></button></div><div className="side-account"><span className="account-avatar">MI</span><span><strong>Investidor</strong><small>Ambiente educativo</small></span><ShieldCheck size={17} className="account-shield"/></div></div>
     </aside>
   </>;
@@ -121,6 +126,20 @@ function NewsList({items=[],loading,error,max=5,layout='list'}){
   if(!items.length)return <EmptyState icon={Newspaper} title="Notícias não carregadas" description={error||'A fonte RSS não respondeu nesta atualização.'}/>;
   return <div className={`news-list ${layout}`}>{items.slice(0,max).map((n,i)=><a key={n.id||i} className="news-entry" href={n.url} target="_blank" rel="noreferrer noopener"><NewsImage item={n}/><div className="news-content"><div className="news-meta"><span>{n.source||'Notícias'}</span><span className="meta-dot"/><span>{when(n.publishedAt,{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</span></div><strong>{n.title}</strong>{layout==='cards'&&n.summary&&<p>{n.summary.replace(/https?:\/\/\S+/g,'').slice(0,155)}</p>}</div><ArrowUpRight className="news-arrow" size={17}/></a>)}</div>;
 }
+function NewsCarousel({items=[],loading,error}){
+  const [index,setIndex]=useState(0);
+  const entries=items.slice(0,6);
+  const current=entries.length?index%entries.length:0;
+  if(!entries.length)return <NewsList items={[]} loading={loading} error={error} max={1}/>;
+  const item=entries[current];
+  return <div className="news-carousel" role="region" aria-roledescription="carrossel" aria-label="Notícias em destaque">
+    <div className="news-carousel-slide" aria-live="polite" aria-atomic="true">
+      <span className="news-carousel-count">NOTÍCIA {current+1} / {entries.length}</span>
+      <a href={item.url} target="_blank" rel="noreferrer noopener"><NewsImage item={item}/><span className="news-carousel-meta">{item.source||'Notícias'} · {when(item.publishedAt,{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</span><strong>{item.title}</strong><span className="news-carousel-read">Ler notícia <ExternalLink size={14}/></span></a>
+    </div>
+    {entries.length>1&&<div className="news-carousel-controls"><span>Explore as manchetes</span><div><button type="button" aria-label="Notícia anterior" onClick={()=>setIndex((current-1+entries.length)%entries.length)}><ChevronLeft size={18}/></button><button type="button" aria-label="Próxima notícia" onClick={()=>setIndex((current+1)%entries.length)}><ChevronRight size={18}/></button></div></div>}
+  </div>;
+}
 function StockChartPanel({selected,setSelected,allAssets,quotes,indices,forex,range,setRange,chartData,chartLoading,chartError,chartRefresh,openPortfolio}){
   const selectedData=[...(quotes||[]),...(indices||[]),...(forex||[])].find(x=>x.symbol===selected||x.symbol.replace('/','-')===selected);
   const chartCurrency=selectedData?.currency || (selected==='^BVSP'?'PTS':'BRL');
@@ -138,7 +157,7 @@ function Overview({stocks,indices,forex,news,loading,newsState,selectAsset,selec
     </div>
     <div className="overview-columns"><div className="overview-column"><StockChartPanel selected={selected} setSelected={setSelected} quotes={stocks} indices={indices} forex={forex} range={range} setRange={setRange} chartData={chartState.data} chartLoading={chartState.loading} chartError={chartState.error} chartRefresh={chartState.refresh} openPortfolio={openPortfolio}/>
     <section className="panel watchlist-panel"><CardHeading title="Ações em destaque" action={<button className="link-arrow" onClick={()=>setPage('mercado')}>Ver mercado</button>}/><MarketTable items={stocks} favorites={favorites} toggleFavorite={toggleFavorite} openAsset={selectAsset} compactView limit={7} loading={loading}/></section></div>
-<div className="overview-column"><section className="panel headline-panel"><CardHeading title="Em destaque"/><NewsList items={news} loading={newsState.loading} error={newsState.error} max={1} layout="lead"/></section>
+<div className="overview-column"><section className="panel headline-panel"><CardHeading title="Em destaque"/><NewsCarousel items={news} loading={newsState.loading} error={newsState.error}/></section>
     <section className="panel news-panel"><CardHeading title="Mais notícias" action={<button className="link-arrow" onClick={()=>setPage('noticias')}>Ver todas</button>}/><NewsList items={news.slice(1)} loading={newsState.loading} error={newsState.error} max={6}/></section></div></div>
   </>;
 }
@@ -209,14 +228,16 @@ export default function App(){
   const [page,setPage]=useState('visao');const [mobileOpen,setMobileOpen]=useState(false);const [searchOpen,setSearchOpen]=useState(false);
   const [refresh,setRefresh]=useState(0);const [selected,setSelected]=useState('^BVSP');const [range,setRange]=useState('1mo');
   const [favorites,setFavorites]=useStored('nexa-favorites',['BBAS3','TAEE11','PETR4','VALE3']);
+  const [visualMode,setVisualMode]=useStored('math-visual-mode','rgb');
+  const [motion,setMotion]=useStored('math-visual-motion',true);
   const [positions,setPositions]=useStored('nexa-portfolio-v1',[]);const [portfolioOpen,setPortfolioOpen]=useState(false);const [exportOpen,setExportOpen]=useState(false);
   const [toast,setToast]=useState('');
   const [marketLimit,setMarketLimit]=useState(12);
   const assetsState=useData('/api/assets',0);
   const marketQuotes=useData(page==='mercado'?`/api/quotes?limit=${marketLimit}`:null,refresh);
   const quotes=useData('/api/quotes',refresh);const indicesState=useData('/api/indices',refresh);const forexState=useData('/api/forex',refresh);
-  const overviewNews=useData('/api/news?category=all',refresh);const statusState=useData('/api/status',refresh);
-  const chartState={...useData(`/api/history?symbol=${encodeURIComponent(selected)}&range=${range}`,refresh,{resetOnUrlChange:true}),refresh};
+  const overviewNews=useData(page==='visao'?'/api/news?category=all':null,refresh);const statusState=useData('/api/status',refresh);
+  const chartState={...useData(page==='visao'||page==='mercado'?`/api/history?symbol=${encodeURIComponent(selected)}&range=${range}`:null,refresh,{resetOnUrlChange:true}),refresh};
   const stocks=quotes.data?.items||[];const indices=indicesState.data?.items||[];const forex=forexState.data?.items||[];
   const catalog=assetsState.data?.items||[];
   const marketLoaded=marketQuotes.data?.items||stocks;
@@ -254,7 +275,7 @@ export default function App(){
       case 'fontes':return <SourcesPage status={statusState.data}/>;
     }
   })();
-  return <div className="app-shell"><Sidebar page={page} setPage={setPage} mobileOpen={mobileOpen} setMobileOpen={setMobileOpen}/><div className="main-shell"><Header page={page} onSearch={()=>setSearchOpen(true)} onRefresh={onRefresh} refreshing={loading} setMobileOpen={setMobileOpen} apiStatus={statusState.data}/><main className="content-area">{content}<footer className="app-footer"><span><strong>MATH<span className="accent">.</span></strong> INVESTING <span className="footer-divider">·</span> Acompanhe seus investimentos</span><span>Dados externos sujeitos a atraso e disponibilidade <span className="footer-divider">·</span> Não constitui recomendação financeira.</span></footer></main></div>
-    {exportOpen&&<PortfolioExportModal positions={positions} stocks={portfolioStocks} onClose={()=>setExportOpen(false)} onImport={setPositions} onNotify={setToast}/>}{searchOpen&&<SearchModal onClose={()=>setSearchOpen(false)} searchItems={searchItems} onSelect={selectAsset}/>}{portfolioOpen&&<PortfolioModal preselect={selected} stocks={marketStocks.length?marketStocks:stocks} onClose={()=>setPortfolioOpen(false)} onAdd={addPosition}/>}{toast&&<div className="toast"><CircleCheck size={18}/>{toast}</div>}
+  return <div className="app-shell" data-visual={visualMode} data-motion={motion?'on':'off'}><Sidebar page={page} setPage={setPage} mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} visualMode={visualMode} setVisualMode={setVisualMode} motion={motion} setMotion={setMotion}/><div className="main-shell"><Header page={page} onSearch={()=>setSearchOpen(true)} onRefresh={onRefresh} refreshing={loading} setMobileOpen={setMobileOpen} apiStatus={statusState.data}/><main className="content-area"><Suspense fallback={<div className="page-loading" role="status">Carregando seção…</div>}>{content}</Suspense><footer className="app-footer"><span><strong>MATH<span className="accent">.</span></strong> INVESTING <span className="footer-divider">·</span> Acompanhe seus investimentos</span><span>Dados externos sujeitos a atraso e disponibilidade <span className="footer-divider">·</span> Não constitui recomendação financeira.</span></footer></main></div>
+    <Suspense fallback={<div className="modal-backdrop"><div className="page-loading" role="status">Carregando exportação…</div></div>}>{exportOpen&&<PortfolioExportModal positions={positions} stocks={portfolioStocks} onClose={()=>setExportOpen(false)} onImport={setPositions} onNotify={setToast}/>}</Suspense>{searchOpen&&<SearchModal onClose={()=>setSearchOpen(false)} searchItems={searchItems} onSelect={selectAsset}/>}{portfolioOpen&&<PortfolioModal preselect={selected} stocks={marketStocks.length?marketStocks:stocks} onClose={()=>setPortfolioOpen(false)} onAdd={addPosition}/>}{toast&&<div className="toast"><CircleCheck size={18}/>{toast}</div>}
   </div>;
 }

@@ -50,27 +50,24 @@ export default function FixedResearch() {
       const row=refs.data?.[key];
       return <div key={key}><strong>{label} {pct(row?.value,false)}</strong><small>{row?.source||'BCB'} · {row?.asOf||'—'}</small></div>;
     })}</div>
-    <form onSubmit={run} className="fixed-simulator"><div className="fixed-section-heading"><div><span className="fixed-eyebrow">PLANEJE SEU INVESTIMENTO</span><h3>Simule seus rendimentos</h3><p>Informe o valor e o prazo para comparar os cenários.</p></div><span className="fixed-step">01</span></div>
-      <div className="research-form">
-        <label>Valor a investir<input inputMode="decimal" required value={amount} onChange={e=>setAmount(e.target.value)} onBlur={()=>{const value=parseMoney(amount);if(value>0)setAmount(brl(value));}}/></label>
-        {!longTerm && <>
-          <label>Prazo<input type="number" required min="1" step="1" value={length} onChange={e=>setLength(e.target.value)}/></label>
-          <label>Unidade<select value={unit} onChange={e=>setUnit(e.target.value)}>{Object.keys(factors).map(value=><option key={value}>{value}</option>)}</select></label>
-        </>}
+    <form onSubmit={run} className="fixed-simulator"><div className="fixed-section-heading"><div><h3>Monte sua simulação</h3><p>Escolha o valor e por quanto tempo pretende investir.</p></div></div>
+      <div className="fixed-input-grid">
+        <label className="fixed-field">Valor inicial<input inputMode="decimal" required value={amount} onChange={e=>setAmount(e.target.value)} onBlur={()=>{const value=parseMoney(amount);if(value>0)setAmount(brl(value));}}/><small>Quanto você pretende aplicar agora.</small></label>
+        {!longTerm ? <div className="fixed-field"><span id="fixed-term-label">Prazo da aplicação</span><div className="fixed-term-input"><input aria-labelledby="fixed-term-label" type="number" required min="1" step="1" value={length} onChange={e=>setLength(e.target.value)}/><select aria-label="Unidade do prazo" value={unit} onChange={e=>setUnit(e.target.value)}>{Object.keys(factors).map(value=><option key={value}>{value}</option>)}</select></div><small>Tempo que o dinheiro ficará investido.</small></div> : <div className="fixed-field fixed-term-summary"><span>Prazo da aplicação</span><strong>20 anos</strong><small>Projeção de longo prazo selecionada.</small></div>}
       </div>
-      <div className="research-strip">
-        <label className="inline-option"><input type="checkbox" checked={longTerm} onChange={e=>setLongTerm(e.target.checked)}/> Projetar por 20 anos</label>
-        <label className="inline-option"><input type="checkbox" checked={liquidOnly} onChange={e=>setLiquidOnly(e.target.checked)}/> Comparar só liquidez diária</label>
-        <button className="fixed-submit" type="submit" disabled={busy}>{busy?'Simulando…':'Encontrar maior lucro'}</button>
-      </div>
+      <fieldset className="fixed-preferences"><legend>Preferências da comparação</legend>
+        <label className="fixed-choice"><input type="checkbox" checked={longTerm} onChange={e=>setLongTerm(e.target.checked)}/><span><strong>Projetar por 20 anos</strong><small>Veja uma projeção de longo prazo.</small></span></label>
+        <label className="fixed-choice"><input type="checkbox" checked={liquidOnly} onChange={e=>setLiquidOnly(e.target.checked)}/><span><strong>Apenas liquidez diária</strong><small>Compare somente cenários com resgate diário.</small></span></label>
+      </fieldset>
       <details className="fixed-options"><summary>Editar hipóteses da comparação</summary>
         <div className="research-form">{Object.entries(FIXED_SCENARIOS).filter(([,config])=>config.rate!==null).map(([key,config])=>
           <label key={key}>{FIXED_PRODUCTS[key].label} · {kinds(key)}<input type="number" min="0" max={FIXED_PRODUCTS[key].index==='cdi'?300:60} step=".01" placeholder={config.rate} value={rates[key]??''} onChange={e=>setRates({...rates,[key]:e.target.value})}/></label>)}</div>
         <div className="research-form">{references.map(([key,label])=><label key={key}>{label} manual (% a.a.)<input type="number" min="0" max="60" step=".01" value={manual[key]??''} onChange={e=>setManual({...manual,[key]:e.target.value})}/></label>)}</div>
       </details>
+      <div className="fixed-form-footer"><p>Os resultados são estimativas baseadas nas taxas e hipóteses informadas.</p><button className="fixed-submit" type="submit" disabled={busy}>{busy?'Simulando…':'Comparar rendimentos'}</button></div>
     </form>
     {error&&<p className="fixed-error" role="alert">{error}</p>}
-    {!result&&!busy&&<div className="fixed-empty"><strong>Compare suas possibilidades</strong><p>Preencha os dados acima e clique em Encontrar maior lucro para ver o lucro estimado de cada investimento.</p><small>CDI é uma taxa de referência; CDB, LCI e LCA são investimentos que podem render um percentual dela.</small></div>}
+    {!result&&!busy&&<div className="fixed-empty"><strong>Compare suas possibilidades</strong><p>Preencha os dados acima e clique em Comparar rendimentos para ver o lucro estimado de cada investimento.</p><small>CDI é uma taxa de referência; CDB, LCI e LCA são investimentos que podem render um percentual dela.</small></div>}
     {result&&<div aria-live="polite">
       <div className="fixed-section-heading fixed-results-heading"><div><span className="fixed-eyebrow">RESULTADO DA SIMULAÇÃO</span><h3>Investimento com maior lucro líquido</h3><p>Com base no valor, prazo e hipóteses informados.</p></div><span className="fixed-step">02</span></div>
       {winner ? <>
