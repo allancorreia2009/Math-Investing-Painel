@@ -24,6 +24,7 @@
   },
   "dependencies": {
     "@prisma/client": "^6.19.0",
+    "@supabase/supabase-js": "^2.119.2",
     "@tailwindcss/vite": "^4.1.0",
     "csv-parse": "^5.6.0",
     "dotenv": "^16.4.5",

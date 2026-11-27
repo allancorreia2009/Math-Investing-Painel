@@ -10,6 +10,8 @@ import {
 } from 'lucide-react';
 import MarketChart from './components/MarketChart.jsx';
 import AssetLogo from './components/AssetLogo.jsx';
+import {authClient} from './lib/auth.js';
+const AccountModal=lazy(()=>import('./components/AccountModal.jsx'));
 const IntelligenceRadar=lazy(()=>import('./components/RadarPage.jsx'));
 const InvestmentPlanner=lazy(()=>import('./components/InvestmentPlanner.jsx'));
 const FixedIncomePage=lazy(()=>import('./components/FixedResearch.jsx'));
@@ -51,7 +53,7 @@ function PageTitle({eyebrow,title,description,aside}){return <div className="pag
 function DateText(){return <>{new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric',timeZone:'America/Sao_Paulo'}).format(new Date())}</>}
 function ValueCell({value,currency='BRL',digits=2}){return <>{currency==='PCT'?(finite(value)?`${decimal(value,digits)}%`:'—'):currency==='PTS'?decimal(value,digits):currency==='USD'?(finite(value)?`US$ ${decimal(value,digits)}`:'—'):brl(value,digits)}</>}
 
-function Sidebar({page,setPage,mobileOpen,setMobileOpen,motion,setMotion}){
+function Sidebar({page,setPage,mobileOpen,setMobileOpen}){
   useEffect(()=>{
     if(!mobileOpen) return;
     const previousOverflow=document.body.style.overflow;
@@ -76,18 +78,14 @@ function Sidebar({page,setPage,mobileOpen,setMobileOpen,motion,setMotion}){
           </button>)}
         </div>)}
       </nav>
-      <div className="appearance-controls" aria-label="Aparência">
-        <span>Aparência</span>
-        <div><button type="button" aria-pressed={motion} onClick={()=>setMotion(value=>!value)}>{motion?'Movimento ligado':'Movimento pausado'}</button></div>
-      </div>
       <div className="side-bottom"><div className="research-card"><div className="research-icon"><LineChart size={19}/></div><strong>Análise de mercado</strong><p>Dados e indicadores com fontes identificadas.</p><button onClick={()=>navTo('radar')}>Abrir radar <ArrowUpRight size={15}/></button></div><div className="side-account"><span className="account-avatar">MI</span><span><strong>Investidor</strong><small>Ambiente educativo</small></span><ShieldCheck size={17} className="account-shield"/></div></div>
     </aside>
   </>;
 }
-function Header({onSearch,onRefresh,refreshing,updatedAt,setMobileOpen,page,apiStatus}){
+function Header({onSearch,onRefresh,refreshing,updatedAt,setMobileOpen,page,apiStatus,onAccount,user}){
   const caption=PAGES.concat(EXTRA).find(p=>p.id===page)?.label || 'Math Investing';
   return <header className="topbar"><div className="topbar-left"><button className="icon-button mobile-menu" onClick={()=>setMobileOpen(v=>!v)} aria-controls="main-navigation" aria-label="Abrir menu"><Menu size={21}/></button><span className="breadcrumb">Math Investing</span><ChevronRight className="crumb-chevron" size={14}/><span className="breadcrumb-active">{caption}</span></div>
-    <div className="topbar-right"><button className="header-search" onClick={onSearch}><Search size={16}/><span>Buscar ativo ou empresa...</span><kbd>⌘ K</kbd></button><span className="top-divider"/><div className="header-connection"><span className={`connection-light ${apiStatus?.ok?'':'offline'}`}/><span>{apiStatus?.ok?'Servidor online':'Servidor indisponível'}</span></div><button className={`icon-button refresh-button ${refreshing?'spinning':''}`} title="Atualizar dados" aria-label="Atualizar dados" onClick={onRefresh}><RefreshCw size={18}/></button><span className="profile-button">MI</span></div>
+    <div className="topbar-right"><button className="header-search" onClick={onSearch}><Search size={16}/><span>Buscar ativo ou empresa...</span><kbd>⌘ K</kbd></button><span className="top-divider"/><div className="header-connection"><span className={`connection-light ${apiStatus?.ok?'':'offline'}`}/><span>{apiStatus?.ok?'Servidor online':'Servidor indisponível'}</span></div><button className={`icon-button refresh-button ${refreshing?'spinning':''}`} title="Atualizar dados" aria-label="Atualizar dados" onClick={onRefresh}><RefreshCw size={18}/></button><button type="button" className="account-open" onClick={onAccount} aria-label={user?'Abrir sua conta':'Entrar na conta'}>{user?'Minha conta':'Entrar'}</button></div>
   </header>;
 }
 function SearchModal({onClose,searchItems,onSelect}){
@@ -242,7 +240,16 @@ export default function App(){
   const [page,setPage]=useState('visao');const [mobileOpen,setMobileOpen]=useState(false);const [searchOpen,setSearchOpen]=useState(false);
   const [refresh,setRefresh]=useState(0);const [selected,setSelected]=useState('^BVSP');const [range,setRange]=useState('1mo');
   const [favorites,setFavorites]=useStored('nexa-favorites',['BBAS3','TAEE11','PETR4','VALE3']);
-  const [motion,setMotion]=useStored('math-visual-motion',true);
+  const [accountOpen,setAccountOpen]=useState(false);
+  const [user,setUser]=useState(null);
+  const motion=true;
+  useEffect(()=>{
+    if(!authClient)return;
+    let active=true;
+    authClient.auth.getSession().then(({data})=>{if(active)setUser(data.session?.user||null)});
+    const {data:{subscription}}=authClient.auth.onAuthStateChange((_event,session)=>setUser(session?.user||null));
+    return ()=>{active=false;subscription.unsubscribe()};
+  },[]);
   const [positions,setPositions]=useStored('nexa-portfolio-v1',[]);const [portfolioOpen,setPortfolioOpen]=useState(false);const [exportOpen,setExportOpen]=useState(false);
   const [toast,setToast]=useState('');
   const [marketLimit,setMarketLimit]=useState(12);
@@ -288,7 +295,7 @@ export default function App(){
       case 'fontes':return <SourcesPage status={statusState.data}/>;
     }
   })();
-  return <div className="app-shell" data-motion={motion?'on':'off'}><Sidebar page={page} setPage={setPage} mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} motion={motion} setMotion={setMotion}/><div className="main-shell"><Header page={page} onSearch={()=>setSearchOpen(true)} onRefresh={onRefresh} refreshing={loading} setMobileOpen={setMobileOpen} apiStatus={statusState.data}/><main className="content-area"><Suspense fallback={<div className="page-loading" role="status">Carregando seção…</div>}>{content}</Suspense><footer className="app-footer"><span><strong>MATH<span className="accent">.</span></strong> INVESTING <span className="footer-divider">·</span> Acompanhe seus investimentos</span><span>Dados externos sujeitos a atraso e disponibilidade <span className="footer-divider">·</span> Não constitui recomendação financeira.</span></footer></main></div>
-    <Suspense fallback={<div className="modal-backdrop"><div className="page-loading" role="status">Carregando exportação…</div></div>}>{exportOpen&&<PortfolioExportModal positions={positions} stocks={portfolioStocks} onClose={()=>setExportOpen(false)} onImport={setPositions} onNotify={setToast}/>}</Suspense>{searchOpen&&<SearchModal onClose={()=>setSearchOpen(false)} searchItems={searchItems} onSelect={selectAsset}/>}{portfolioOpen&&<PortfolioModal preselect={selected} stocks={marketStocks.length?marketStocks:stocks} onClose={()=>setPortfolioOpen(false)} onAdd={addPosition}/>}{toast&&<div className="toast"><CircleCheck size={18}/>{toast}</div>}
+  return <div className="app-shell"><Sidebar page={page} setPage={setPage} mobileOpen={mobileOpen} setMobileOpen={setMobileOpen}/><div className="main-shell"><Header page={page} onSearch={()=>setSearchOpen(true)} onRefresh={onRefresh} refreshing={loading} setMobileOpen={setMobileOpen} apiStatus={statusState.data} onAccount={()=>setAccountOpen(true)} user={user}/><main className="content-area"><Suspense fallback={<div className="page-loading" role="status">Carregando seção…</div>}>{content}</Suspense><footer className="app-footer"><span><strong>MATH<span className="accent">.</span></strong> INVESTING <span className="footer-divider">·</span> Acompanhe seus investimentos</span><span>Dados externos sujeitos a atraso e disponibilidade <span className="footer-divider">·</span> Não constitui recomendação financeira.</span></footer></main></div>
+    <Suspense fallback={<div className="modal-backdrop"><div className="page-loading" role="status">Carregando…</div></div>}>{exportOpen&&<PortfolioExportModal positions={positions} stocks={portfolioStocks} onClose={()=>setExportOpen(false)} onImport={setPositions} onNotify={setToast}/>} {accountOpen&&<AccountModal onClose={()=>setAccountOpen(false)} user={user}/>}</Suspense>{searchOpen&&<SearchModal onClose={()=>setSearchOpen(false)} searchItems={searchItems} onSelect={selectAsset}/>}{portfolioOpen&&<PortfolioModal preselect={selected} stocks={marketStocks.length?marketStocks:stocks} onClose={()=>setPortfolioOpen(false)} onAdd={addPosition}/>}{toast&&<div className="toast"><CircleCheck size={18}/>{toast}</div>}
   </div>;
 }

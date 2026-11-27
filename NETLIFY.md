@@ -6,6 +6,10 @@
 4. Para guardar os snapshots de análise, configure `DATABASE_URL` com um PostgreSQL acessível pelo Netlify e aplique as migrações com `npm run db:deploy` a partir de um ambiente autorizado. Sem banco, as páginas de mercado continuam disponíveis, mas o histórico persistido de análises não.
 5. Publique e verifique `/api/health`, `/api/assets` e a página inicial no domínio gerado. Use os logs de Functions para diagnosticar falhas dos provedores.
 
+## Login com confirmação de e-mail
+
+Crie um projeto Supabase e ative o provedor de e-mail e senha com confirmação de e-mail obrigatória. Configure a URL do site e as URLs de redirecionamento permitidas para o domínio HTTPS do Netlify. Para entrega a usuários reais, configure um serviço SMTP próprio no Supabase. No Netlify, defina as variáveis de build `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` usando a URL do projeto e a chave pública (anon/publishable), e publique novamente. Essas variáveis são incorporadas ao frontend: **nunca** coloque a chave `service_role` nelas. O login não funciona sem essa configuração. O cadastro não integra automaticamente a carteira local nem ativa notificações push.
+
 ## Limitações
 
 - A carteira é salva no navegador; não sincroniza entre dispositivos.
