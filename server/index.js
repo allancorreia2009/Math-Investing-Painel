@@ -3,6 +3,7 @@ import {CVM_ISSUERS} from './providers/cvm-issuers.js';
 import {compareFixedIncome} from './intelligence/fixed-comparison.js';
 import {buildRadarRecord} from './intelligence/radar-record.js';
 import {createYahooProvider} from './providers/yahoo.js';
+import {preferPrimaryWithHedge} from './providers/hedged-request.js';
 import 'dotenv/config';
 import express from 'express';
 import helmet from 'helmet';
@@ -113,10 +114,13 @@ function fromBrapi(item, symbol) {
     source:'brapi', delayed:true
   };
 }
-async function brapiQuote(symbol) {
+async function brapiQuote(symbol, isSettled=()=>false) {
   const url = `https://brapi.dev/api/quote/${encodeURIComponent(symbol)}`;
   const headers = brapiKey ? {Authorization:`Bearer ${brapiKey}`} : {};
-  const data = await limitedBrapi(()=>request(url, {headers}));
+  const data = await limitedBrapi(()=>{
+    if(isSettled())throw new Error('Consulta alternativa já concluída');
+    return request(url, {headers});
+  });
   const item = data?.results?.[0];
   if (!item){issue('brapi','Resposta sem ativo');throw new Error('brapi: resposta sem ativo')}
   try{const result=fromBrapi(item,symbol);clearIssue('brapi');return result;}
@@ -124,35 +128,34 @@ async function brapiQuote(symbol) {
 }
 async function getStock(symbol) {
   return remember(`stock:${symbol}`, 15*60e3, async()=>{
-    let quote;
-    try { quote=await brapiQuote(symbol); }
-    catch (error) {
-      issue('brapi',strip(error));
-      quote=await yahoo.quote(symbol).catch(fallback=>{
-        throw new Error(`brapi: ${strip(error)} · Yahoo Finance: ${strip(fallback)}`);
-      });
-    }
+    const quote=await preferPrimaryWithHedge(
+      isSettled=>brapiQuote(symbol,isSettled).catch(error=>{if(!isSettled())issue('brapi',strip(error));throw error}),
+      ()=>yahoo.quote(symbol)
+    ).catch(error=>{throw new Error(error.errors?.map(strip).join(' · ')||strip(error))});
     return {...quote,...(STOCKS.find(x=>x.symbol===symbol)||{}),updatedAt:nowISO()};
   });
 }
 async function getIndex(index) {
   return remember(`index:${index.symbol}`, 15*60e3, async()=>{
     // Somente Ibovespa tem adaptador documentado nesta fase.
-    const result=index.symbol==='^BVSP'?await brapiQuote(index.symbol):await fred.get(index.symbol);
+    const result=index.symbol==='^BVSP'
+      ? await preferPrimaryWithHedge(
+          isSettled=>brapiQuote(index.symbol,isSettled).catch(error=>{if(!isSettled())issue('brapi',strip(error));throw error}),
+          ()=>yahoo.quote(index.symbol)
+        ).catch(error=>{throw new Error(error.errors?.map(strip).join(' · ')||strip(error))})
+      : await fred.get(index.symbol);
     return {...result,...index,updatedAt:nowISO()};
   });
 }
 async function history(symbol,range){
-  try { return await primaryHistory(symbol,range); }
-  catch (error) {
-    if (!STOCKS.some(asset=>asset.symbol===symbol)) throw error;
-    return yahoo.history(symbol,range).catch(fallback=>{
-      throw new Error(`brapi: ${strip(error)} · Yahoo Finance: ${strip(fallback)}`);
-    });
-  }
+  if (symbol!=='^BVSP' && !STOCKS.some(asset=>asset.symbol===symbol)) return primaryHistory(symbol,range);
+  return preferPrimaryWithHedge(
+    isSettled=>primaryHistory(symbol,range,isSettled),
+    ()=>yahoo.history(symbol,range)
+  ).catch(error=>{throw new Error(error.errors?.map(strip).join(' · ')||strip(error))});
 }
 
-async function primaryHistory(symbol,range){
+async function primaryHistory(symbol,range,isSettled=()=>false){
   if(['USD-BRL','EUR-BRL','BTC-BRL'].includes(symbol)){
     const days={'1d':1,'5d':5,'1mo':30,'3mo':90,'6mo':180,'1y':360}[range]||30;
     try{
@@ -174,10 +177,10 @@ async function primaryHistory(symbol,range){
     throw new Error('Sem fonte documentada para o histórico deste ativo');
   const headers=brapiKey?{Authorization:`Bearer ${brapiKey}`} : {};
   const interval=range==='1d'?'5m':range==='5d'?'30m':'1d';
-  const queryHistory = window => limitedBrapi(() => request(
-    `https://brapi.dev/api/quote/${encodeURIComponent(symbol)}?range=${window}&interval=${interval}`,
-    {headers}
-  ));
+  const queryHistory = window => limitedBrapi(() => {
+    if(isSettled())throw new Error('Consulta alternativa já concluída');
+    return request(`https://brapi.dev/api/quote/${encodeURIComponent(symbol)}?range=${window}&interval=${interval}`,{headers});
+  });
   const data = await queryHistory(range);
   const record = data?.results?.[0]?.data ?? data?.results?.[0];
   if (range !== '1d' || record?.historicalDataPrice?.length) {

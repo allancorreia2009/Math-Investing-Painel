@@ -366,3 +366,28 @@ body { background:#0c0e0d; }
       linear-gradient(135deg,#65bc80 0%,#2a5939 48%,#79cf95 100%) border-box;
   }
 }
+
+/* A quieter overview with clear separation between content and actions. */
+.content-area .mi-editorial-hero {
+  min-height:0; padding:4px 0 18px; background:transparent;
+  border:0; border-bottom:1px solid var(--border-soft); border-radius:0;
+}
+.content-area .mi-editorial-hero h1 { margin:6px 0; font-size:clamp(1.8rem,2.6vw,2.4rem); letter-spacing:-.025em; }
+.content-area .mi-editorial-hero p { font-size:.95rem; color:var(--muted); }
+.mi-editorial-hero .hero-overline { margin-bottom:6px; }
+.mi-editorial-hero .hero-date { color:var(--muted); font-size:.8rem; text-transform:none; }
+.content-area .mi-editorial-hero .hero-action { box-shadow:none; background:transparent; color:var(--text); border-color:var(--border); }
+.content-area .mi-plan-home-banner { gap:12px 20px; justify-content:space-between; padding:0 0 14px; }
+.content-area .mi-plan-home-banner span { font-size:.875rem; }
+.content-area .mi-plan-home-banner button { margin-left:auto; }
+.content-area .overview-quotes { gap:0; border-block:1px solid var(--border-soft); }
+.content-area .overview-quotes .metric-card { min-height:110px; padding:16px 20px; border:0; border-right:1px solid var(--border-soft); border-radius:0; background:transparent; }
+.content-area .overview-quotes .metric-card:last-child { border-right:0; }
+.content-area .overview-quotes .metric-card:hover { transform:none; background:#17211a; }
+.content-area .overview-quotes .metric-value { margin:8px 0; }
+@media(max-width:600px) {
+  .content-area .mi-editorial-hero { padding:0 0 16px; }
+  .content-area .overview-quotes { grid-template-columns:1fr; }
+  .content-area .overview-quotes .metric-card { min-height:90px; border-right:0; border-bottom:1px solid var(--border-soft); padding:13px 4px; }
+  .content-area .overview-quotes .metric-card:last-child { border-bottom:0; }
+}

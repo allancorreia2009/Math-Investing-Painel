@@ -4,6 +4,7 @@
  * Datas e cotações do snapshot ficam identificadas como observações externas.
  */
 const isoDate = value => {
+  if (!value) return null;
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? null : date.toISOString();
 };
@@ -82,7 +83,7 @@ export function parsePortfolioBackup(text) {
     const symbol=String(p?.symbol||'').toUpperCase();
     const quantity=Number(p?.quantity), price=Number(p?.price);
     const date = isoDate(p?.date);
-    if(!tickerRE.test(symbol) || !Number.isFinite(quantity) || quantity<=0 || quantity>1e12 || !Number.isFinite(price) || price<=0 || price>1e12 || !date) throw new Error(`Registro ${i+1} inválido. A carteira não foi alterada.`);
+    if(!tickerRE.test(symbol) || !Number.isFinite(quantity) || quantity<=0 || quantity>1e12 || !Number.isFinite(price) || price<=0 || price>1e12 || (p?.date && !date)) throw new Error(`Registro ${i+1} inválido. A carteira não foi alterada.`);
     const id = typeof p.id === 'string' && p.id.length < 130 ? p.id : `${symbol}-${i}-${date}`;
     if(ids.has(id)) throw new Error('O backup contém identificadores duplicados.');
     ids.add(id);

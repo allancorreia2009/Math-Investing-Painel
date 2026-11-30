@@ -34,3 +34,71 @@
 @media(hover:hover) { .account-submit:not(:disabled):hover { background:#c2f5d1; transform:translateY(-1px); } .account-google:not(:disabled):hover { background:#e2f3e6; } }
 @keyframes account-enter { from { opacity:0; transform:translateY(12px) scale(.98); } to { opacity:1; transform:none; } }
 @media(prefers-reduced-motion:reduce) { .account-modal { animation:none; } .account-submit { transition:none; } }
+
+/* Compact sign-in layout, including short mobile viewports. */
+.account-backdrop { padding:16px; align-items:center; overflow-y:auto; }
+.account-modal { width:min(100%,440px); max-height:calc(100dvh - 32px); padding:26px 28px; border-radius:12px; background:#151b17; border-color:#365343; }
+.account-brand { display:flex; align-items:center; gap:10px; margin-bottom:22px; }
+.account-brand img { flex:none; border-radius:8px; }
+.account-brand > span { display:flex; flex-direction:column; color:#f4f7f4; font-size:1.15rem; font-weight:750; line-height:.95; letter-spacing:-.04em; }
+.account-brand > span strong { color:#99dfaf; }
+.account-brand small { margin-top:5px; color:#a6b9aa; font-size:.5rem; font-weight:700; letter-spacing:.15em; }
+
+/* Match the shared charcoal and green palette. */
+.account-backdrop .account-modal { background:#191b19; border-color:#3c5141; color:#f4f5f2; }
+.account-backdrop .account-modal input { background:#111311; border-color:#46564a; }
+.account-backdrop .account-submit,.account-backdrop .account-signed button { background:#a5d9b1; color:#142016; }
+.account-backdrop .account-switch { color:#a5d9b1; }
+.account-modal h2 { margin:0 0 6px; font-size:1.5rem; }
+.account-modal header p { margin:0; font-size:.875rem; }
+.account-close { width:36px; height:36px; border-color:#354a3c; }
+.account-google { min-height:48px; margin-top:22px; font-size:.9rem; border-radius:6px; }
+.google-mark { width:20px; height:20px; flex:none; }
+.account-divider { margin-top:16px; }
+.account-modal form { gap:12px; margin-top:15px; }
+.account-modal label { gap:6px; font-size:.875rem; }
+.account-modal input { min-height:46px; border-color:#41594a; border-radius:6px; }
+.account-submit { min-height:46px; margin-top:3px; border-radius:6px; }
+.account-switch { margin-top:10px; font-size:.875rem; }
+.account-note { margin-top:12px; padding:10px 12px; font-size:.8rem; }
+@media(max-width:480px) { .account-backdrop { padding:12px; } .account-modal { max-height:calc(100dvh - 24px); padding:22px; } }
+@media(max-height:650px) { .account-backdrop { align-items:flex-start; } .account-brand { margin-bottom:14px; } .account-modal { padding-top:20px; padding-bottom:20px; } }
+
+/* Account details: neutral surfaces, clear hierarchy and a quiet sign-out action. */
+.account-backdrop .account-modal { width:min(100%,460px); padding:30px; background:#171817; border-color:#343b35; border-radius:10px; }
+.account-brand { align-items:center; }
+.account-brand > .account-wordmark { display:block; position:relative; line-height:1; }
+.account-brand > .account-wordmark strong { display:inline; }
+.account-brand > .account-wordmark small { display:block; }
+.account-backdrop .account-modal header p { color:#aeb5af; }
+.account-backdrop .account-close { background:#212321; border-color:#3d403d; color:#e8ece8; }
+.account-signed { gap:0; padding-top:24px; }
+.account-profile { display:flex; align-items:center; gap:12px; padding:16px 0; border-top:1px solid #343a35; border-bottom:1px solid #343a35; }
+.account-profile-icon { display:grid; place-items:center; width:42px; height:42px; flex:none; border-radius:8px; background:#292e2a; color:#d6ddd7!important; }
+.account-profile > div { display:grid; gap:5px; min-width:0; flex:1; }
+.account-profile > div span { color:#aeb7af; font-size:.75rem; }
+.account-profile > div strong { color:#f2f4f2; font-size:.89rem; overflow-wrap:anywhere; }
+.account-profile .account-connected { display:inline-flex; align-items:center; gap:6px; color:#b7d9bd; font-size:.7rem; white-space:nowrap; }
+.account-connected i { width:6px; height:6px; border-radius:50%; background:#8fc89c; }
+.account-local-note { display:flex; gap:11px; align-items:flex-start; padding:20px 0; color:#aeb7af; }
+.account-local-note svg { flex:none; margin-top:1px; }
+.account-local-note p { display:grid; gap:4px; margin:0; font-size:.8rem; }
+.account-local-note p strong { color:#e3e7e3; font-size:.8rem; }
+.account-local-note p span { color:#aeb7af; line-height:1.4; }
+.account-actions { display:flex; justify-content:flex-end; padding-top:15px; border-top:1px solid #343a35; }
+.account-backdrop .account-signed .account-signout { display:inline-flex; align-items:center; justify-content:center; gap:8px; width:auto; min-height:40px; padding:9px 15px; border:1px solid #555d56; border-radius:6px; background:transparent; color:#ecefec; font-size:.83rem; font-weight:600; }
+.account-backdrop .account-signed .account-signout:hover { background:#282c29; border-color:#818b82; }
+@media(max-width:480px) { .account-backdrop .account-modal { padding:22px; } .account-profile { flex-wrap:wrap; } .account-profile .account-connected { margin-left:54px; } .account-actions .account-signout { width:100%!important; } }
+
+.account-backdrop .account-modal { background:#1a1b1a; border:1px solid #454845; border-radius:8px; }
+.account-backdrop .account-modal header { align-items:flex-start; padding-bottom:23px; border-bottom:1px solid #373a37; }
+.account-backdrop .account-modal h2 { margin:0 0 6px; font-size:1.25rem; letter-spacing:-.02em; font-weight:650; }
+.account-backdrop .account-close { border:0; background:transparent; width:32px; height:32px; }
+.account-backdrop .account-close:hover { background:#303330; }
+.account-signed { padding-top:0; }
+.account-profile { padding:20px 0; border-top:0; }
+.account-profile > div span { font-size:.78rem; }
+.account-profile > div strong { font-weight:600; }
+.account-local-note { padding:20px 0; }
+.account-actions { padding-top:18px; }
+@media(max-width:480px) { .account-profile .account-connected { margin-left:0; } }

@@ -1,5 +1,6 @@
 import {useEffect,useState} from 'react';
 import {fetchPortfolioQuotes} from './portfolio-quotes.js';
+import {fetchMarketBatches} from './market-batches.js';
 export async function apiGet(url, signal) {
   const r=await fetch(url,{signal});
   if(!r.ok){let message=`HTTP ${r.status}`;try{const data=await r.json(); message=data.detail||data.error||message}catch{};throw new Error(message)}
@@ -21,6 +22,21 @@ export function useStored(key, defaultValue){
   const [value,setValue]=useState(()=>{try{const stored=localStorage.getItem(key);return stored?JSON.parse(stored):defaultValue}catch{return defaultValue}});
   useEffect(()=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}},[key,value]);
   return [value,setValue];
+}
+export function useMarketQuotes(symbols, enabled, refresh=0){
+  const key=symbols.join(',');
+  const [state,setState]=useState({key:'',items:[],loading:false});
+  useEffect(()=>{
+    if(!enabled||!key)return;
+    const ctrl=new AbortController();
+    setState({key,items:[],loading:true});
+    fetchMarketBatches(key.split(','),apiGet,ctrl.signal,batch=>{
+      if(!ctrl.signal.aborted)setState(old=>({key,items:[...old.items,...batch],loading:true}));
+    }).then(()=>{if(!ctrl.signal.aborted)setState(old=>({...old,loading:false}))})
+      .catch(error=>{if(!ctrl.signal.aborted)setState(old=>({...old,loading:false,error:error.message}))});
+    return()=>ctrl.abort();
+  },[key,enabled,refresh]);
+  return state.key===key?state:{items:[],loading:enabled&&Boolean(key)};
 }
 export function usePortfolioQuotes(symbols, enabled, refresh=0){
   const key=symbols.join(',');

@@ -1,5 +1,5 @@
 import React,{useEffect,useState} from 'react';
-import {X} from 'lucide-react';
+import {X,LogOut} from 'lucide-react';
 import {authClient} from '../lib/auth';
 import './account.css';
 
@@ -41,15 +41,15 @@ export default function AccountModal({onClose,user}){
     }catch(e){setError(/provider is not enabled|unsupported provider/i.test(e.message)?'O acesso com Google ainda não foi habilitado.':e.message);setBusy(false)}
   }
   return <div className="modal-backdrop account-backdrop" onMouseDown={onClose}><section className="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-title" onMouseDown={e=>e.stopPropagation()}>
-    <header><div><span className="account-kicker">MATH INVESTING</span><h2 id="account-title">{user?'Sua conta':mode==='signup'?'Crie sua conta':'Bem-vindo de volta'}</h2><p>{user?'Acesso conectado.':'Acompanhe o mercado do seu jeito. Entre para acessar sua conta.'}</p></div><button type="button" className="account-close" onClick={onClose} aria-label="Fechar"><X size={20}/></button></header>
-    {user?<div className="account-signed"><span>E-mail</span><strong>{user.email}</strong><p>A carteira continua salva neste navegador.</p><button type="button" disabled={busy} onClick={signOut}>Sair da conta</button></div>:<>
-      {!authClient&&<p className="account-note">A autenticação ainda precisa ser configurada pelo responsável pelo site.</p>}
-      <button className="account-google" type="button" disabled={busy||!authClient} onClick={signInWithGoogle}><span aria-hidden="true" className="google-mark">G</span> Continuar com Google</button>
+    <header><div><h2 id="account-title">{user?'Conta':mode==='signup'?'Criar conta':'Entrar'}</h2><p>{user?'Gerencie sua sessão no Math Investing.':'Acesse sua conta do Math Investing.'}</p></div><button type="button" className="account-close" onClick={onClose} aria-label="Fechar"><X size={20}/></button></header>
+    {user?<div className="account-signed"><div className="account-profile"><div><span>E-mail</span><strong>{user.email}</strong></div><span className="account-connected"><i/> Conectado</span></div><div className="account-local-note"><p><strong>Carteira</strong><span>Os dados da carteira ficam salvos neste navegador.</span></p></div><div className="account-actions"><button type="button" className="account-signout" disabled={busy} onClick={signOut}><LogOut size={16}/>{busy?'Saindo…':'Sair da conta'}</button></div></div>:<>
+      <button className="account-google" type="button" disabled={busy||!authClient} onClick={signInWithGoogle}><svg className="google-mark" aria-hidden="true" viewBox="0 0 48 48"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.7c3.9-3.6 6-8.8 6-15z"/><path fill="#34A853" d="M24 44.4c5.5 0 10.2-1.8 13.6-4.9l-6.7-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.7v5.3A20.5 20.5 0 0 0 24 44.4z"/><path fill="#FBBC05" d="M12.6 28a12.2 12.2 0 0 1 0-8v-5.3H5.7a20.5 20.5 0 0 0 0 18.6z"/><path fill="#EA4335" d="M24 11.6c3 0 5.7 1 7.9 3.1l5.9-5.9A20 20 0 0 0 24 3.6 20.5 20.5 0 0 0 5.7 14.7l6.9 5.3c1.6-4.8 6.1-8.4 11.4-8.4z"/></svg> Continuar com Google</button>
       <div className="account-divider"><span>ou use seu e-mail</span></div>
       <form onSubmit={submit}><label>E-mail<input type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="voce@exemplo.com"/></label><label>Senha<input type="password" autoComplete={mode==='signup'?'new-password':'current-password'} required minLength={mode==='signup'?8:1} value={password} onChange={e=>setPassword(e.target.value)} placeholder={mode==='signup'?'Pelo menos 8 caracteres':'Sua senha'}/></label>
       {mode==='signup'&&<small>Crie uma senha para este site; não use a senha do seu e-mail.</small>}
       <button className="account-submit" type="submit" disabled={busy||!authClient}>{busy?'Aguarde…':mode==='signup'?'Criar conta':'Entrar'}</button></form>
       <button className="account-switch" type="button" onClick={()=>{setMode(mode==='login'?'signup':'login');setError('');setNotice('');setPassword('')}}>{mode==='login'?'Ainda não tem conta? Criar conta':'Já tem conta? Entrar'}</button>
+      {!authClient&&<p className="account-note" role="status">O acesso ainda não está disponível. A configuração do login está pendente.</p>}
     </>}
     {notice&&<p className="account-note" role="status">{notice}</p>}{error&&<p className="account-error" role="alert">{error}</p>}
   </section></div>;

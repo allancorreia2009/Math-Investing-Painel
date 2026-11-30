@@ -5,11 +5,12 @@ const number = value => typeof value === 'number' && Number.isFinite(value);
 export function createYahooProvider(request) {
   async function chart(symbol, range, options={}) {
     const interval = intervalByRange[range] || '1d';
-    const url = new URL(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol + '.SA')}`);
+    const ticker = symbol === '^BVSP' ? symbol : symbol + '.SA';
+    const url = new URL(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ticker)}`);
     url.search = new URLSearchParams({range,interval,...options});
     const payload = await request(url.toString(), {headers:{'User-Agent':'Mozilla/5.0'}});
     const result = payload?.chart?.result?.[0];
-    if (result?.meta?.symbol !== symbol + '.SA' || result.meta.currency !== 'BRL') {
+    if (result?.meta?.symbol !== ticker || result.meta.currency !== 'BRL') {
       throw new Error('Yahoo Finance: ativo ou moeda não confirmados');
     }
     return result;
@@ -21,8 +22,8 @@ export function createYahooProvider(request) {
     const prior=meta.previousClose ?? meta.chartPreviousClose;
     const change = number(prior) && prior > 0 ? price - prior : null;
     return {symbol,price,change,changePercent:change === null ? null : 100*change/prior,
-      asOf:new Date(time*1000).toISOString(),currency:'BRL',delayed:true,
-      source:'Yahoo Finance · fallback',sourceUrl:`https://finance.yahoo.com/quote/${symbol}.SA/`};
+      asOf:new Date(time*1000).toISOString(),currency:symbol === '^BVSP' ? 'PTS' : 'BRL',delayed:true,
+      source:'Yahoo Finance · fallback',sourceUrl:`https://finance.yahoo.com/quote/${encodeURIComponent(symbol === '^BVSP' ? symbol : symbol + '.SA')}/`};
   }
   async function history(symbol, range) {
     if (!periodDays[range]) throw new Error('Yahoo Finance: período inválido');
@@ -40,8 +41,8 @@ export function createYahooProvider(request) {
     }).sort((a,b)=>a.time.localeCompare(b.time));
     if (!series.length) throw new Error('Yahoo Finance: histórico indisponível');
     return {symbol,series,asOf:series.at(-1).time,interval:result.meta.dataGranularity,
-      currency:'BRL',delayed:true,source:'Yahoo Finance · fallback',
-      sourceUrl:`https://finance.yahoo.com/quote/${symbol}.SA/history/`};
+      currency:symbol === '^BVSP' ? 'PTS' : 'BRL',delayed:true,source:'Yahoo Finance · fallback',
+      sourceUrl:`https://finance.yahoo.com/quote/${encodeURIComponent(symbol === '^BVSP' ? symbol : symbol + '.SA')}/history/`};
   }
   async function dividends(symbol) {
     const result=await chart(symbol,'10y',{events:'div'});

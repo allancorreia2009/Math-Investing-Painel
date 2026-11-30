@@ -6,11 +6,12 @@ import {apiGet,useData} from '../lib/useData';
 import {brl,compact,decimal,pct,when} from '../lib/format';
 import AssetLogo from './AssetLogo.jsx';
 import './research.css';
+import './suggestions.css';
 
 const purchaseLabels={
-  COMPRA:'Favorável à compra', NEUTRO:'Aguardar', EVITAR:'Evitar compra',
-  POTENCIAL:'Vale estudar a compra', CAUTELA:'Cautela na compra',
-  ACOMPANHAR:'Acompanhar', INSUFICIENTE:'Compra inconclusiva'
+  COMPRA:'Favorável para estudo', NEUTRO:'Aguardar', EVITAR:'Atenção aos riscos',
+  POTENCIAL:'Potencial preliminar', CAUTELA:'Cautela',
+  ACOMPANHAR:'Acompanhar', INSUFICIENTE:'Dados insuficientes'
 };
 function decision(item) {
   return item.score!=null ? item.verdict : item.preliminary?.status || 'INSUFICIENTE';
@@ -20,7 +21,7 @@ const date={day:'2-digit',month:'2-digit',year:'numeric'};
 const format=(row)=>row.key==='dailyTurnover'?brl(row.value):decimal(row.value);
 const dateOf=value=>when(value?.length===10?value+'T12:00:00Z':value,date);
 function Badge({item}) {
-  return <strong className="research-verdict" data-verdict={item.verdict}>{purchaseLabels[decision(item)]}{item.score!=null?` · ${item.score}/100`:item.preliminary && item.preliminary.status!=='INSUFICIENTE'?' · preliminar':''}</strong>;
+  return <strong className="research-verdict" data-verdict={decision(item)}>{purchaseLabels[decision(item)]}{item.score!=null?` · ${item.score}/100`:item.preliminary && item.preliminary.status!=='INSUFICIENTE'?' · preliminar':''}</strong>;
 }
 
 function pillarReasons(item,rating) {
@@ -45,7 +46,7 @@ function AssetDetail({symbol,close,openAsset}) {
     for(const section of sections.current.querySelectorAll('details'))section.open=open;
   }
   return <section className="research detail">
-    <button type="button" className="research-back" onClick={close}>Voltar ao Radar</button>
+    <button type="button" className="research-back" onClick={close}>Voltar às sugestões</button>
     <header className="research-asset">
       <h2>{symbol}{row?.name && <small>{row.name}</small>}</h2>
       {row && <div><strong>{brl(row.quote?.price)}</strong> <span data-change={Math.sign(row.quote?.changePercent)}>{pct(row.quote?.changePercent)}</span>
@@ -169,6 +170,7 @@ export default function RadarPage({openAsset}) {
   const [yieldMin,setYieldMin]=useState('');
   const [maxPe,setMaxPe]=useState('');
   const [mode,setMode]=useState('grid');
+  const [scope,setScope]=useState('suggestions');
   useEffect(()=>{
     const abort=new AbortController();
     setStatus({loading:true,error:null});
@@ -181,7 +183,7 @@ export default function RadarPage({openAsset}) {
           const timeout=AbortSignal.timeout(25000);
           let page;
           try{page=await apiGet(`/api/radar?offset=${nextOffset.current}&limit=${limit}`,AbortSignal.any([abort.signal,timeout]));}
-          catch(error){if(timeout.aborted&&!abort.signal.aborted)throw new Error('A consulta ao Radar demorou demais. Verifique as fontes e tente novamente.');throw error;}
+          catch(error){if(timeout.aborted&&!abort.signal.aborted)throw new Error('A consulta às sugestões demorou demais. Verifique as fontes e tente novamente.');throw error;}
           if(abort.signal.aborted)return;
           if(!page.items.length && nextOffset.current<page.total)throw new Error('Lote de ações vazio. Tente novamente.');
           setRows(previous=>[...previous,...page.items]);
@@ -197,17 +199,20 @@ export default function RadarPage({openAsset}) {
     loadCatalog();
     return ()=>abort.abort();
   },[retry]);
-  const filtered=rows.filter(item=>(!sector||item.sector===sector)&&(!verdict||decision(item)===verdict)
+  const suggestions=rows.filter(item=>['COMPRA','POTENCIAL'].includes(decision(item)));
+  const filtered=rows.filter(item=>(scope==='all'||['COMPRA','POTENCIAL'].includes(decision(item)))&&(!sector||item.sector===sector)&&(!verdict||decision(item)===verdict)
     && (yieldMin===''||(Number.isFinite(item.yield)&&item.yield>=Number(yieldMin)))
     && (maxPe===''||(item.pe>0&&item.pe<=Number(maxPe))))
     .sort((a,b)=>(b.score??-1)-(a.score??-1)||a.symbol.localeCompare(b.symbol));
   if(chosen)return <AssetDetail key={chosen} symbol={chosen} close={()=>setChosen(null)} openAsset={openAsset}/>;
   return <section className="research">
-    <header className="research-title"><h2>Radar de oportunidades</h2>
-      <details><summary aria-label="Como funciona a nota">Ajuda</summary><p>Nota de 0 a 100, ponderada em cinco pilares. A análise detalhada mostra os critérios, os dados faltantes e as regras por setor.</p></details>
+    <header className="research-title"><div><h2>Sugestões de investimentos</h2><p className="suggestions-intro">Encontre ações para estudar e veja os dados e riscos por trás de cada análise.</p></div>
+      <details><summary aria-label="Como funciona a análise">Como funciona</summary><p>A seleção usa os indicadores disponíveis. Quando há dados suficientes, a nota vai de 0 a 100 e considera cinco pilares. Uma indicação preliminar tem cobertura menor. Abra a análise para conferir os dados, as fontes e os riscos.</p></details>
     </header>
+    <div className="suggestions-notice">As sugestões são automáticas e não consideram seu perfil, objetivos ou situação financeira. Confira a análise antes de decidir.</div>
+    <div className="suggestions-tabs" aria-label="Exibição de investimentos"><button type="button" aria-pressed={scope==='suggestions'} onClick={()=>{setScope('suggestions');setVerdict('')}}>Sugestões para estudar <span>{suggestions.length}</span></button><button type="button" aria-pressed={scope==='all'} onClick={()=>setScope('all')}>Todas as ações <span>{rows.length}</span></button></div>
     <div className="research-strip research-filters">
-      <label>Veredito<select value={verdict} onChange={e=>setVerdict(e.target.value)}><option value="">Todos</option>{Object.entries(purchaseLabels).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
+      <label>Classificação<select value={verdict} onChange={e=>{const value=e.target.value;setVerdict(value);if(value&&!['COMPRA','POTENCIAL'].includes(value))setScope('all')}}><option value="">Todas</option>{Object.entries(purchaseLabels).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
       <label>Setor<select value={sector} onChange={e=>setSector(e.target.value)}><option value="">Todos</option>{categories.map(value=><option key={value}>{value}</option>)}</select></label>
       <label>Yield mín. (%)<input type="number" min="0" value={yieldMin} onChange={e=>setYieldMin(e.target.value)}/></label>
       <label>P/L máx.<input type="number" min="0" value={maxPe} onChange={e=>setMaxPe(e.target.value)}/></label>
@@ -222,12 +227,12 @@ export default function RadarPage({openAsset}) {
       <small>{item.quote?.source||'brapi / Yahoo Finance'} · {dateOf(item.quote?.asOf)}</small>
       <button type="button" onClick={()=>setChosen(item.symbol)}>Ver análise completa</button>
     </article>)}</div>:<div className="research-scroll"><table><thead><tr><th>Ativo</th><th>Setor</th><th>Preço</th><th>Dia</th><th>Veredito</th><th>Yield</th><th>P/L</th><th>Fonte e data</th></tr></thead><tbody>
-      {filtered.map(item=><tr key={item.symbol}><td><button type="button" onClick={()=>setChosen(item.symbol)}>{item.symbol}</button></td><td>{item.sector}</td><td>{brl(item.quote?.price)}</td><td>{pct(item.quote?.changePercent)}</td><td><Badge item={item}/><p>{purchaseReason(item)}</p></td><td>{pct(item.yield,false)}</td><td>{decimal(item.pe)}</td><td>{item.quote?.source||'—'} · {dateOf(item.quote?.asOf)}</td></tr>)}
+      {filtered.map(item=><tr key={item.symbol}><td><button type="button" onClick={()=>setChosen(item.symbol)}>{item.symbol}</button></td><td>{item.sector}</td><td>{brl(item.quote?.price)}</td><td data-change={item.quote?.changePercent==null?undefined:Math.sign(item.quote.changePercent)}>{pct(item.quote?.changePercent)}</td><td><Badge item={item}/><p>{purchaseReason(item)}</p></td><td>{pct(item.yield,false)}</td><td>{decimal(item.pe)}</td><td>{item.quote?.source||'—'} · {dateOf(item.quote?.asOf)}</td></tr>)}
     </tbody></table></div>}
     {status.loading && <p role="status">{rows.length?'Carregando as próximas ações…':'Consultando as fontes para carregar a primeira ação…'}</p>}
     {status.error && <p role="alert">{status.error} <button type="button" onClick={()=>setRetry(n=>n+1)}>Tentar novamente</button></p>}
-    {!status.loading && !status.error && !filtered.length && <p>Nenhum ativo carregado atende aos filtros.</p>}
+    {!status.loading && !status.error && !filtered.length && <p>{scope==='suggestions'?'Nenhuma sugestão atende aos critérios e filtros atuais. Veja todas as ações para consultar as demais análises.':'Nenhum ativo carregado atende aos filtros.'}</p>}
     <footer className="research-strip"><small>{rows.length} de {total} ações do catálogo analisadas · {filtered.length} exibidas</small></footer>
-    <small>Análise informativa, não é recomendação de investimento.</small>
+    <small>As análises usam dados sujeitos a atraso e podem mudar. Desempenho passado não garante resultados futuros.</small>
   </section>;
 }
