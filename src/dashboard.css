@@ -142,3 +142,69 @@
 @media (max-width: 370px) {
   .dashboard-shortcuts button { align-items: flex-start; flex-direction: column; }
 }
+
+/* Let the news and market columns follow their content without empty panels. */
+.content-area { max-width: none; }
+.overview-workspace { align-items: start; }
+.overview-workspace .overview-market-column,
+.overview-workspace .overview-news-column { height: auto; }
+.overview-workspace .overview-market-column > .watchlist-panel,
+.overview-workspace .overview-news-column > .news-panel {
+  flex: none;
+  min-height: 0;
+}
+@media (max-width: 1000px) {
+  .overview-workspace { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Color and interaction cues for the investment dashboard. */
+.dashboard-hero {
+  background: linear-gradient(110deg, #173b2b 0%, #1b3228 48%, #182920 100%);
+  border-color: #456b54;
+  box-shadow: 0 16px 40px #0003;
+}
+.dashboard-hero .dashboard-hero-art {
+  mask-image: linear-gradient(90deg, transparent 20%, #0008 60%, #000d 100%);
+}
+.dashboard-date { color: #f2d391; }
+.content-area .dashboard-actions .primary-btn {
+  background: #eccc85;
+  border-color: #eccc85;
+  color: #211a0c;
+}
+.dashboard-shortcuts button,
+.content-area .overview-quotes .metric-card {
+  transition: transform .18s ease, border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+.dashboard-shortcuts button:hover,
+.content-area .overview-quotes .metric-card:hover {
+  transform: translateY(-3px);
+  border-color: #78ac88 !important;
+  box-shadow: 0 10px 25px #0003;
+}
+.dashboard-shortcuts button:nth-child(2) .shortcut-icon { color: #f0cf8c; background: #4a4029; }
+.dashboard-shortcuts button:nth-child(3) .shortcut-icon { color: #a9bfe8; background: #2b394d; }
+.dashboard-shortcuts button:nth-child(4) .shortcut-icon { color: #e3b1a1; background: #49352f; }
+.content-area .overview-quotes .metric-card {
+  background: linear-gradient(135deg, #233129, #19211d);
+  border-color: #394c40;
+}
+.content-area .overview-quotes .metric-card.blue { background: linear-gradient(135deg, #25313a, #1a2227); }
+.content-area .overview-quotes .metric-card.amber { background: linear-gradient(135deg, #3a3224, #241f18); }
+.content-area .overview-workspace .overview-market-column > .panel,
+.content-area .overview-workspace .overview-news-column > .panel {
+  border-color: #35463b;
+  box-shadow: 0 8px 24px #0002;
+}
+.sidebar .nav-link.selected {
+  background: #264635;
+  color: #f5fff7;
+}
+.sidebar .nav-link.selected svg { color: #9bdfae; }
+.app-shell :where(button, a):focus-visible { outline-color: #f2d391; }
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-shortcuts button,
+  .content-area .overview-quotes .metric-card { transition: none; }
+  .dashboard-shortcuts button:hover,
+  .content-area .overview-quotes .metric-card:hover { transform: none; }
+}

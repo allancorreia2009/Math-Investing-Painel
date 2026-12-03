@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {handler} from '../netlify/functions/api.js';
+import {handler} from '../netlify/functions/api.mjs';
 
 function event(path, method='GET') {
   return {httpMethod:method, path, headers:{host:'example.netlify.app'}, requestContext:{identity:{sourceIp:'127.0.0.1'}}, queryStringParameters:null, body:null, isBase64Encoded:false};
