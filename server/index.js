@@ -691,11 +691,12 @@ app.post('/api/planner/analyze',rateLimit({windowMs:60_000,limit:8,standardHeade
 
 app.get('/api/health',(req,res)=>res.json({ok:true,time:nowISO()}));
 
-const __dirname=path.dirname(fileURLToPath(import.meta.url));
-const dist=path.resolve(__dirname,'../dist');
-if(!serverless&&fs.existsSync(dist)){
-  app.use(express.static(dist));
-  app.get('*',(req,res)=>res.sendFile(path.join(dist,'index.html')));
+if(!serverless){
+  const dist=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../dist');
+  if(fs.existsSync(dist)){
+    app.use(express.static(dist));
+    app.get('*',(req,res)=>res.sendFile(path.join(dist,'index.html')));
+  }
 }
 // Monitoramento opt-in, servidor independente de abas abertas; sem alertas de compra nesta fase.
 let monitorRunning=false;
