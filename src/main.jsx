@@ -10,6 +10,7 @@ import './news-images.css';
 import './ios-app.css';
 import './terminal.css';
 import './professional.css';
+import './dashboard.css';
 
 // On iPhone, Home Screen installation opens standalone. Registration is HTTPS-only (localhost allowed for development).
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {

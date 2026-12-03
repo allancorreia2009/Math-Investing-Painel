@@ -22,13 +22,12 @@ if not exist "node_modules\vite" (
     exit /b 1
   )
 )
-if not exist "dist\index.html" (
-  call npm run build -- --configLoader runner
-  if errorlevel 1 (
-    echo [ERRO] Falha ao compilar o site.
-    pause
-    exit /b 1
-  )
+echo [MATH] Compilando a versao atual do site.
+call npm run build -- --configLoader runner
+if errorlevel 1 (
+  echo [ERRO] Falha ao compilar o site.
+  pause
+  exit /b 1
 )
 echo [MATH] Iniciando o site. Mantenha esta janela aberta enquanto estiver usando.
 node server/index.js --local-browser

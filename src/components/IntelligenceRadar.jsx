@@ -85,7 +85,7 @@ export default function IntelligenceRadar({openAsset}){
       {importJob?.state==='error'&&<p className="mi-cvm-feedback mi-cvm-feedback-error" role="alert">{importJob.error||'Importação não concluída.'}</p>}
       {importJob?.state==='success'&&<p className="mi-cvm-feedback" role="status">Última importação finalizada. Os indicadores disponíveis já podem ser atualizados.</p>}
       {(importJob?.state==='running'||importJob?.state==='error')&&Boolean(importJob?.logs?.length)&&<details className="mi-cvm-log"><summary>Ver mensagens da importação</summary><pre>{importJob.logs.join('\n')}</pre></details>}
-      <small>Funciona somente no Math Investing executado no seu computador (localhost). Não cria indicadores históricos ou comparações setoriais automaticamente.</small>
+      <small>Funciona somente no Indica Invest executado no seu computador (localhost). Não cria indicadores históricos ou comparações setoriais automaticamente.</small>
     </section>
     <form className="mi-radar-lookup" onSubmit={lookup}>
       <label htmlFor="mi-radar-stock"><Search size={17}/> Consultar outra ação da B3</label>

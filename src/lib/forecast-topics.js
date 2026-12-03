@@ -61,7 +61,7 @@ export const FORECAST_TOPIC_GROUPS = [
     'A previsão é uma probabilidade de lucro?',
     'O modelo usa dados em tempo real?',
     'Qual a confiança dessa previsão?',
-    'Como o Math Investing calcula as projeções?',
+    'Como o Indica Invest calcula as projeções?',
     'O que mudaria para melhorar a precisão?'
   ]}
 ];

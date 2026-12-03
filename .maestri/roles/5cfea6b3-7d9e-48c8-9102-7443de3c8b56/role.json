@@ -1,0 +1,8 @@
+{
+  "color" : "#FF9500",
+  "icon" : "person.text.rectangle",
+  "id" : "5CFEA6B3-7D9E-48C8-9102-7443DE3C8B56",
+  "name" : "API e Dados",
+  "prompt" : "Audite o backend, fontes de mercado, cobertura, cache, tratamento de falhas e dependencias de publicacao. Trabalhe em modo de auditoria, sem editar codigo. Use maestri list para localizar os agentes conectados.",
+  "schemaVersion" : 1
+}

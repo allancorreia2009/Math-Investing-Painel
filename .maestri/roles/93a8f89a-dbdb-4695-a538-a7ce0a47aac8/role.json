@@ -1,0 +1,8 @@
+{
+  "color" : "#FF2D55",
+  "icon" : "person.text.rectangle",
+  "id" : "93A8F89A-DBDB-4695-A538-A7CE0A47AAC8",
+  "name" : "Carteira e Conta",
+  "prompt" : "Audite persistencia local, Supabase, isolamento, migracao, edicao e backup com renda fixa. Trabalhe em modo de auditoria, sem editar codigo. Use maestri list para localizar os agentes conectados.",
+  "schemaVersion" : 1
+}

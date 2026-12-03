@@ -1,5 +1,5 @@
 /**
- * Math Investing — exportação local de carteira.
+ * Indica Invest — exportação local de carteira.
  * Sem chamadas de rede, sem chaves e sem resultados presumidos.
  * Datas e cotações do snapshot ficam identificadas como observações externas.
  */
@@ -76,7 +76,7 @@ export function parsePortfolioBackup(text) {
   if (typeof text !== 'string' || text.length > 1024 * 1024) throw new Error('Arquivo de backup muito grande ou inválido (máximo 1 MB).');
   let data;
   try { data=JSON.parse(text) } catch { throw new Error('O arquivo não é um JSON válido.'); }
-  if (data?.type !== 'math-investing-portfolio' || data.version !== 1 || !Array.isArray(data.positions)) throw new Error('Arquivo não é um backup Math Investing compatível.');
+  if (data?.type !== 'math-investing-portfolio' || data.version !== 1 || !Array.isArray(data.positions)) throw new Error('Arquivo não é um backup Indica Invest compatível.');
   if (data.positions.length > 2000) throw new Error('Backup excede o limite de 2.000 posições.');
   const ids = new Set();
   return data.positions.map((p,i)=>{
@@ -133,7 +133,7 @@ function createZip(files){
 export function portfolioXLSX(snapshot){
   const count=snapshot.positions.length;
   const summary=[
-    ['MATH INVESTING | RELATÓRIO DA CARTEIRA'],
+    ['INDICA INVEST | RELATÓRIO DA CARTEIRA'],
     ['Gerado em',dateTime(snapshot.generatedAt)],
     ['Modalidade','Posições simuladas, sem ordens de compra'],
     ['Capital investido (R$)',num(snapshot.totals.totalInvested,2)],
@@ -169,9 +169,9 @@ export function portfolioPrintHTML(snapshot){
   const t=snapshot.totals;
   const rows=snapshot.positions.map(p=>`<tr><td><strong>${escapeHTML(p.symbol)}</strong><small>${escapeHTML(p.name)}</small></td><td>${escapeHTML(String(p.quantity))}</td><td>${money(p.buyPrice)}</td><td>${money(p.invested)}</td><td>${money(p.currentPrice)}</td><td>${money(p.currentValue)}</td><td>${money(p.pnl)}</td><td>${percentage(p.returnPct)}</td></tr>`).join('');
   const alloc=snapshot.positions.map(p=>`<div class="allocation"><span>${escapeHTML(p.symbol)}</span><div><i style="width:${Math.max(0,Math.min(100,p.investedPct))}%"></i></div><strong>${percentage(p.investedPct)}</strong></div>`).join('');
-  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Math Investing | Carteira ${escapeHTML(snapshot.generatedAt.slice(0,10))}</title><style>
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Indica Invest | Carteira ${escapeHTML(snapshot.generatedAt.slice(0,10))}</title><style>
   *{box-sizing:border-box}body{font:12px system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#191919;background:#eee;margin:0}main{width:min(100%,1080px);margin:30px auto;background:white;padding:45px 46px;box-shadow:0 12px 50px #0001}.overline{letter-spacing:2.5px;font-size:10px;font-weight:800;color:#666}header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #141414;padding-bottom:22px;margin-bottom:26px}h1{margin:7px 0 6px;font-size:29px;letter-spacing:-1.3px}p{color:#555;line-height:1.55}header p{margin:0}header aside{text-align:right;color:#555;font-size:11px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}.metric{border:1px solid #d8d8d8;padding:15px;border-radius:5px}.metric span{display:block;text-transform:uppercase;font-size:9px;letter-spacing:1px;color:#6b6b6b;margin-bottom:8px}.metric strong{font-size:17px}h2{font-size:15px;margin:29px 0 12px}table{width:100%;border-collapse:collapse;font-size:10px}th{text-align:left;background:#191919;color:white;padding:10px 7px;font-weight:600}td{padding:10px 7px;border-bottom:1px solid #e7e7e7;white-space:nowrap}td:first-child{white-space:normal}td strong{display:block}td small{display:block;font-size:9px;color:#666;margin-top:3px}.allocation{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eee}.allocation span{width:75px}.allocation>div{flex:1;background:#eee;height:8px}.allocation i{display:block;background:#171717;height:100%}.allocation strong{width:70px;text-align:right}.note{margin-top:24px;background:#f3f3f3;padding:16px;border-left:3px solid #333;color:#555;font-size:11px;line-height:1.6}.foot{font-size:10px;margin-top:20px;color:#777}.screen-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}.screen-actions button{background:#181818;color:white;border:0;border-radius:5px;padding:12px 20px;font-weight:700;cursor:pointer}@media(max-width:680px){main{padding:20px;margin:0}.metrics{grid-template-columns:1fr 1fr}table{display:block;overflow:auto}header{gap:12px}}@page{size:A4 landscape;margin:12mm}@media print{body{background:white}main{box-shadow:none;margin:0;padding:0;width:auto}.screen-actions{display:none}h2,header,.metrics,.note{break-inside:avoid}tr{break-inside:avoid}}
-  </style></head><body><main><header><div><span class="overline">MATH INVESTING · RELATÓRIO</span><h1>Minha carteira</h1><p>Posições simuladas · Data de geração ${dateTime(snapshot.generatedAt)}</p></div><aside>Dados sujeitos a atraso<br>Sem integração com corretora</aside></header><section class="metrics"><div class="metric"><span>Capital investido</span><strong>${money(t.totalInvested)}</strong></div><div class="metric"><span>Valor atual</span><strong>${money(t.totalCurrent)}</strong></div><div class="metric"><span>Resultado</span><strong>${money(t.totalResult)}</strong></div><div class="metric"><span>Rentabilidade</span><strong>${percentage(t.returnPct)}</strong></div></section><h2>Posições (${t.count})</h2><table><thead><tr><th>Ativo</th><th>Qtd.</th><th>Preço médio</th><th>Investido</th><th>Cotação</th><th>Valor atual</th><th>Resultado</th><th>Retorno</th></tr></thead><tbody>${rows}</tbody></table><h2>Distribuição do capital investido</h2>${alloc}<div class="note"><strong>Observações e metodologia</strong><br>${escapeHTML(snapshot.note)}<br>Há ${t.quoted} posição(ões) com cotação e ${t.missing} sem cotação. Datas e fontes por ativo estão disponíveis na exportação Excel/CSV. A distribuição usa o capital originalmente investido.</div><p class="foot">Relatório gerado localmente no navegador. Não equivale a extrato de corretora, informe de rendimentos ou documento para declaração de IR.</p><div class="screen-actions"><button onclick="window.print()">Imprimir / Salvar como PDF</button></div></main></body></html>`;
+  </style></head><body><main><header><div><span class="overline">INDICA INVEST · RELATÓRIO</span><h1>Minha carteira</h1><p>Posições simuladas · Data de geração ${dateTime(snapshot.generatedAt)}</p></div><aside>Dados sujeitos a atraso<br>Sem integração com corretora</aside></header><section class="metrics"><div class="metric"><span>Capital investido</span><strong>${money(t.totalInvested)}</strong></div><div class="metric"><span>Valor atual</span><strong>${money(t.totalCurrent)}</strong></div><div class="metric"><span>Resultado</span><strong>${money(t.totalResult)}</strong></div><div class="metric"><span>Rentabilidade</span><strong>${percentage(t.returnPct)}</strong></div></section><h2>Posições (${t.count})</h2><table><thead><tr><th>Ativo</th><th>Qtd.</th><th>Preço médio</th><th>Investido</th><th>Cotação</th><th>Valor atual</th><th>Resultado</th><th>Retorno</th></tr></thead><tbody>${rows}</tbody></table><h2>Distribuição do capital investido</h2>${alloc}<div class="note"><strong>Observações e metodologia</strong><br>${escapeHTML(snapshot.note)}<br>Há ${t.quoted} posição(ões) com cotação e ${t.missing} sem cotação. Datas e fontes por ativo estão disponíveis na exportação Excel/CSV. A distribuição usa o capital originalmente investido.</div><p class="foot">Relatório gerado localmente no navegador. Não equivale a extrato de corretora, informe de rendimentos ou documento para declaração de IR.</p><div class="screen-actions"><button onclick="window.print()">Imprimir / Salvar como PDF</button></div></main></body></html>`;
 }
 
 export function downloadBlob(blob, filename){
@@ -179,4 +179,4 @@ export function downloadBlob(blob, filename){
   link.href=href;link.download=filename;document.body.appendChild(link);link.click();link.remove();
   setTimeout(()=>URL.revokeObjectURL(href),30_000);
 }
-export const portfolioFilename = (ext, date=new Date().toISOString()) => `Math_Investing_Carteira_${String(date).slice(0,10)}.${ext}`;
+export const portfolioFilename = (ext, date=new Date().toISOString()) => `Indica_Invest_Carteira_${String(date).slice(0,10)}.${ext}`;

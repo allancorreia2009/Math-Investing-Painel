@@ -1,0 +1,8 @@
+{
+  "color" : "#007AFF",
+  "icon" : "person.text.rectangle",
+  "id" : "028F3D07-5C99-4B43-83E7-2D20A00F6CD4",
+  "name" : "Estilizacao",
+  "prompt" : "Audite a interface, responsividade, graficos, navegacao, contraste e acessibilidade do Indica Invest. Trabalhe em modo de auditoria, sem editar codigo. Use maestri list para localizar os agentes conectados.",
+  "schemaVersion" : 1
+}
