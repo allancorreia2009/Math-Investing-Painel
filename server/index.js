@@ -7,7 +7,7 @@ import {preferPrimaryWithHedge} from './providers/hedged-request.js';
 import 'dotenv/config';
 import express from 'express';
 import helmet from 'helmet';
-import {rateLimit} from 'express-rate-limit';
+import {rateLimit as createRateLimit,ipKeyGenerator} from 'express-rate-limit';
 import Parser from 'rss-parser';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -335,6 +335,13 @@ const fred=createFredProvider({key:fredKey,request});
 const brapiFinancial=createBrapiFinancialProvider({key:brapiKey,request:(...args)=>limitedBrapi(()=>request(...args))});
 const financialService=createFundamentalService({getStock,getFinancial:brapiFinancial,remember,getRegulatoryBanking:createIfDataProvider(request,remember)});
 app.disable('x-powered-by');
+// No Netlify Functions (serverless-http) req.ip chega indefinido; usa o IP repassado pela CDN.
+function clientIp(req){
+  const header=req.headers['x-nf-client-connection-ip']||req.headers['x-forwarded-for']||'';
+  const ip=String(Array.isArray(header)?header[0]:header).split(',')[0].trim()||req.ip||req.socket?.remoteAddress||'';
+  return ip?ipKeyGenerator(ip):'anonymous';
+}
+const rateLimit=(options)=>createRateLimit({keyGenerator:clientIp,validate:{ip:false,trustProxy:false,xForwardedForHeader:false,keyGeneratorIpFallback:false},...options});
 app.use(helmet({contentSecurityPolicy:false}));
 app.use('/api', rateLimit({windowMs:60_000,limit:100,standardHeaders:'draft-8',legacyHeaders:false}));
 app.use(express.json({limit:'64kb'}));
